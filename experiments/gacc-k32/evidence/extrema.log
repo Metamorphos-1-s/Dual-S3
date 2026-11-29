@@ -1,0 +1,5 @@
+GACC_K32_EXTREMA_PASS variants=4 groups=10 checks=10240 positive=9216 negative=-9216
+- tb/tb_gacc_k32_extrema.sv:109: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.38
+- Verilator: $finish at 4us; walltime 0.105 s; speed 39.480 us/s
+- Verilator: cpu 0.105 s on 1 threads; alloced 66 MB

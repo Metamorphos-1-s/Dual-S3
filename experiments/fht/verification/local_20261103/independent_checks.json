@@ -1,0 +1,12 @@
+{
+  "systemverilog_elaboration": {
+    "tool": "pyslang 12.1.0",
+    "errors": 0
+  },
+  "odd_log2_normalization_crosscheck": {
+    "samples": 60000,
+    "finite_samples": 23609,
+    "mismatches_vs_fp64_reference": 0,
+    "note": "sampling only; Q48 approximation contract remains explicit"
+  }
+}

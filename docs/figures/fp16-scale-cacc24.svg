@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980" role="img" aria-labelledby="title description">
+<title id="title">DUAL S³ target microarchitecture</title>
+<desc id="description">K32 activation statistics, programmable PTM, FP16 scaling, row quantization, and 16-bit post-DeQuant truncation.</desc>
+<defs>
+<marker id="data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4d6275"/></marker>
+<marker id="meta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#157365"/></marker>
+<marker id="updated" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#205d8b"/></marker>
+</defs>
+<g font-family="DejaVu Sans, sans-serif">
+<rect x="0" y="0" width="1600" height="980" rx="0" fill="#f6f9fb" stroke="none" stroke-width="1.3"/>
+<text x="48" y="54" fill="#172b3d" font-size="37" font-weight="700" text-anchor="start">DUAL S³  |  Target microarchitecture</text>
+<text x="49" y="87" fill="#485e70" font-size="19" font-weight="400" text-anchor="start">K32 activation encoding and group-result scaling</text>
+<rect x="1307" y="42" width="16" height="16" rx="3" fill="#e8f2f9" stroke="#77a1be" stroke-width="1.3"/>
+<text x="1332" y="56" fill="#485e70" font-size="14" font-weight="400" text-anchor="start">Revised datapath</text>
+<path d="M1308 79 L1324 79" fill="none" stroke="#157365" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#meta)"/>
+<text x="1332" y="84" fill="#485e70" font-size="14" font-weight="400" text-anchor="start">Group metadata</text>
+<rect x="46" y="111" width="715" height="350" rx="14" fill="white" stroke="#d7e1e8" stroke-width="1.3"/>
+<rect x="66" y="127" width="30" height="28" rx="6" fill="#172b3d" stroke="none" stroke-width="1.3"/>
+<text x="81" y="147" fill="white" font-size="15" font-weight="700" text-anchor="middle">A</text>
+<text x="108" y="148" fill="#172b3d" font-size="23" font-weight="700" text-anchor="start">K32 statistics</text>
+<text x="739" y="147" fill="#485e70" font-size="14" font-weight="400" text-anchor="end">One activation row</text>
+<rect x="779" y="111" width="775" height="350" rx="14" fill="white" stroke="#d7e1e8" stroke-width="1.3"/>
+<rect x="799" y="127" width="30" height="28" rx="6" fill="#172b3d" stroke="none" stroke-width="1.3"/>
+<text x="814" y="147" fill="white" font-size="15" font-weight="700" text-anchor="middle">B</text>
+<text x="841" y="148" fill="#172b3d" font-size="23" font-weight="700" text-anchor="start">Mode selection and FP16 scale</text>
+<rect x="46" y="481" width="1508" height="235" rx="14" fill="white" stroke="#d7e1e8" stroke-width="1.3"/>
+<rect x="66" y="497" width="30" height="28" rx="6" fill="#172b3d" stroke="none" stroke-width="1.3"/>
+<text x="81" y="517" fill="white" font-size="15" font-weight="700" text-anchor="middle">C</text>
+<text x="108" y="518" fill="#172b3d" font-size="23" font-weight="700" text-anchor="start">Quantization and row encoding</text>
+<text x="1532" y="517" fill="#485e70" font-size="14" font-weight="400" text-anchor="end">One activation per valid replay beat</text>
+<rect x="46" y="737" width="1508" height="211" rx="14" fill="white" stroke="#d7e1e8" stroke-width="1.3"/>
+<rect x="66" y="753" width="30" height="28" rx="6" fill="#172b3d" stroke="none" stroke-width="1.3"/>
+<text x="81" y="773" fill="white" font-size="15" font-weight="700" text-anchor="middle">D</text>
+<text x="108" y="774" fill="#172b3d" font-size="23" font-weight="700" text-anchor="start">Group-result backend</text>
+<text x="1532" y="773" fill="#485e70" font-size="14" font-weight="400" text-anchor="end">One K32 partial sum per output element</text>
+<path d="M193 270 L216 270" fill="none" stroke="#4d6275" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M216 270 L216 214 L240 214" fill="none" stroke="#4d6275" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#data)"/>
+<path d="M216 270 L216 349 L240 349" fill="none" stroke="#205d8b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#updated)"/>
+<circle cx="216" cy="270" r="3.4" fill="#4d6275"/>
+<path d="M374 214 L421 214" fill="none" stroke="#4d6275" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#data)"/>
+<path d="M563 214 L607 214" fill="none" stroke="#4d6275" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#data)"/>
+<path d="M374 349 L421 349" fill="none" stroke="#205d8b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#updated)"/>
+<path d="M563 349 L607 349" fill="none" stroke="#205d8b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#updated)"/>
+<path d="M457 182 L457 165 L527 165 L527 182" fill="none" stroke="#4d6275" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#data)"/>
+<path d="M457 317 L457 300 L527 300 L527 317" fill="none" stroke="#205d8b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#updated)"/>
+<rect x="76" y="241" width="117" height="58" rx="7" fill="#f2f6f9" stroke="#9baebc" stroke-width="1.3"/>
+<text x="134.5" y="267.0" fill="#172b3d" font-size="17" font-weight="700" text-anchor="middle">FP16 input</text>
+<text x="134.5" y="288.0" fill="#485e70" font-size="14" font-weight="400" text-anchor="middle">16 bits</text>
+<rect x="240" y="182" width="134" height="64" rx="7" fill="#f2f6f9" stroke="#9baebc" stroke-width="1.3"/>
+<text x="307.0" y="211.0" fill="#172b3d" font-size="17" font-weight="700" text-anchor="middle">FP2FIX</text>
+<text x="307.0" y="232.0" fill="#485e70" font-size="14" font-weight="400" text-anchor="middle">|x| in Q24</text>
+<rect x="421" y="182" width="142" height="64" rx="7" fill="#fbf1dc" stroke="#b7a077" stroke-width="1.3"/>
+<text x="492.0" y="211.0" fill="#172b3d" font-size="17" font-weight="700" text-anchor="middle">SUM</text>
+<text x="492.0" y="232.0" fill="#485e70" font-size="14" font-weight="400" text-anchor="middle">Add |x|</text>
+<rect x="240" y="317" width="134" height="64" rx="7" fill="#e8f2f9" stroke="#77a1be" stroke-width="1.3"/>
+<text x="307.0" y="346.0" fill="#205d8b" font-size="17" font-weight="700" text-anchor="middle">Extract |x|</text>
+<text x="307.0" y="367.0" fill="#485e70" font-size="14" font-weight="400" text-anchor="middle">x[14:0]</text>
+<rect x="421" y="317" width="142" height="64" rx="7" fill="#e8f2f9" stroke="#77a1be" stroke-width="1.3"/>
+<text x="492.0" y="346.0" fill="#205d8b" font-size="17" font-weight="700" text-anchor="middle">MAX</text>
+<text x="492.0" y="367.0" fill="#485e70" font-size="14" font-weight="400" text-anchor="middle">Compare + MUX</text>
+<rect x="607" y="181" width="125" height="200" rx="8" fill="#fbf1dc" stroke="#b7a077" stroke-width="1.3"/>
+<text x="669.5" y="219" fill="#172b3d" font-size="20" font-weight="700" text-anchor="middle">S</text>
+<text x="669.5" y="259" fill="#172b3d" font-size="15" font-weight="700" text-anchor="middle">K32 snapshot</text>
+<text x="669.5" y="282" fill="#485e70" font-size="14" font-weight="400" text-anchor="middle">Valid beat 32</text>
+<text x="669.5" y="355" fill="#172b3d" font-size="17" font-weight="700" text-anchor="middle">M_FP</text>
+<text x="397" y="201" fill="#485e70" font-size="14" font-weight="400" text-anchor="middle">40</text>
+<text x="585" y="201" fill="#485e70" font-size="14" font-weight="400" text-anchor="middle">46</text>
+<text x="397" y="336" fill="#205d8b" font-size="14" font-weight="400" text-anchor="middle">15</text>
+<text x="585" y="336" fill="#205d8b" font-size="14" font-weight="400" text-anchor="middle">15</text>
+<text x="75" y="427" fill="#485e70" font-size="15" font-weight="400" text-anchor="start">The snapshot captures the updated SUM and MAX, including sample 32.</text>
+<path d="M732 214 L852 214" fill="none" stroke="#4d6275" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#data)"/>
+<text x="791" y="203" fill="#485e70" font-size="13" font-weight="400" text-anchor="middle">S · 46 bits</text>
+<path d="M862 173 L923 173 L923 183" fill="none" stroke="#157365" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#meta)"/>
+<text x="858" y="178" fill="#157365" font-size="16" font-weight="700" text-anchor="end">τ[2:0]</text>
+<path d="M732 349 L852 349" fill="none" stroke="#205d8b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#updated)"/>
+<text x="789" y="336" fill="#205d8b" font-size="13" font-weight="400" text-anchor="middle">M_FP · 15 bits</text>
+<path d="M815 349 L815 395 L1267 395 L1267 294 L1297 294" fill="none" stroke="#205d8b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#updated)"/>
+<circle cx="815" cy="349" r="3.4" fill="#205d8b"/>
+<path d="M994 214 L1061 214 L1061 242 L1129 242" fill="none" stroke="#205d8b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#updated)"/>
+<path d="M980 349 L1019 349" fill="none" stroke="#205d8b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#updated)"/>
+<path d="M1095 349 L1107 349 L1107 276 L1129 276" fill="none" stroke="#205d8b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#updated)"/>
+<path d="M1257 258 L1297 258" fill="none" stroke="#157365" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#meta)"/>
+<path d="M1520 275 L1538 275" fill="none" stroke="#157365" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#meta)"/>
+<rect x="852" y="183" width="142" height="62" rx="7" fill="#e8f2f9" stroke="#77a1be" stroke-width="1.3"/>
+<text x="923.0" y="211.0" fill="#205d8b" font-size="17" font-weight="700" text-anchor="middle">τ × S</text>
+<text x="923.0" y="232.0" fill="#485e70" font-size="14" font-weight="400" text-anchor="middle">3-bit × 46-bit</text>
+<rect x="852" y="316" width="128" height="66" rx="7" fill="#e8f2f9" stroke="#77a1be" stroke-width="1.3"/>
+<text x="916.0" y="346.0" fill="#205d8b" font-size="17" font-weight="700" text-anchor="middle">FP2FIX</text>
+<text x="916.0" y="367.0" fill="#485e70" font-size="14" font-weight="400" text-anchor="middle">M in Q24</text>
+<rect x="1019" y="316" width="76" height="66" rx="7" fill="#e8f2f9" stroke="#77a1be" stroke-width="1.3"/>
+<text x="1057.0" y="346.0" fill="#205d8b" font-size="17" font-weight="700" text-anchor="middle">≪ 5</text>
+<text x="1057.0" y="367.0" fill="#485e70" font-size="14" font-weight="400" text-anchor="middle">32M</text>
+<rect x="1129" y="224" width="128" height="68" rx="7" fill="#e8f2f9" stroke="#77a1be" stroke-width="1.3"/>
+<text x="1193.0" y="255.0" fill="#205d8b" font-size="17" font-weight="700" text-anchor="middle">32M &gt; τS</text>
+<text x="1193.0" y="276.0" fill="#485e70" font-size="14" font-weight="400" text-anchor="middle">Unsigned COMP</text>
+<rect x="1297" y="226" width="223" height="98" rx="7" fill="#e8f2f9" stroke="#77a1be" stroke-width="1.3"/>
+<text x="1408.5" y="272.0" fill="#205d8b" font-size="17" font-weight="700" text-anchor="middle">FP16 scale + mode</text>
+<text x="1408.5" y="293.0" fill="#485e70" font-size="14" font-weight="400" text-anchor="middle">sₐ = FP16(M / qmax)</text>
+<text x="1027" y="201" fill="#205d8b" font-size="13" font-weight="400" text-anchor="middle">49</text>
+<text x="999" y="335" fill="#205d8b" font-size="13" font-weight="400" text-anchor="middle">40</text>
+<text x="1118" y="308" fill="#205d8b" font-size="13" font-weight="400" text-anchor="start">45</text>
+<text x="1277" y="245" fill="#157365" font-size="12" font-weight="400" text-anchor="middle">mode</text>
+<text x="1410" y="350" fill="#157365" font-size="15" font-weight="700" text-anchor="middle">mode, sₐ → Bank A/B</text>
+<text x="799" y="427" fill="#485e70" font-size="15" font-weight="400" text-anchor="start">Mode 0 → E1M2 (qmax = 1.75)   ·   Mode 1 → E2M1 (qmax = 6)</text>
+<text x="1520" y="427" fill="#157365" font-size="13" font-weight="400" text-anchor="end">τ latched at group start</text>
+<path d="M271 578 L349 578" fill="none" stroke="#157365" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#meta)"/>
+<path d="M311 578 L311 540 L1289 540 L1289 578" fill="none" stroke="#157365" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#meta)"/>
+<circle cx="311" cy="578" r="3.4" fill="#157365"/>
+<path d="M271 660 L349 660" fill="none" stroke="#4d6275" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#data)"/>
+<path d="M576 578 L613 578 L613 596 L659 596" fill="none" stroke="#205d8b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#updated)"/>
+<path d="M576 660 L621 660 L621 624 L659 624" fill="none" stroke="#4d6275" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#data)"/>
+<path d="M599 660 L599 690 L1017 690 L1017 645" fill="none" stroke="#4d6275" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#data)"/>
+<circle cx="599" cy="660" r="3.4" fill="#4d6275"/>
+<path d="M864 611 L922 611" fill="none" stroke="#4d6275" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#data)"/>
+<path d="M1112 611 L1192 611" fill="none" stroke="#4d6275" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#data)"/>
+<path d="M1386 611 L1430 611" fill="none" stroke="#4d6275" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#data)"/>
+<rect x="76" y="550" width="195" height="56" rx="7" fill="#e9f5f1" stroke="#7da99e" stroke-width="1.3"/>
+<text x="173.5" y="575.0" fill="#157365" font-size="17" font-weight="700" text-anchor="middle">Bank A/B metadata</text>
+<text x="173.5" y="596.0" fill="#485e70" font-size="14" font-weight="400" text-anchor="middle">mode and FP16 sₐ</text>
+<rect x="76" y="632" width="195" height="56" rx="7" fill="#f2f6f9" stroke="#9baebc" stroke-width="1.3"/>
+<text x="173.5" y="657.0" fill="#172b3d" font-size="17" font-weight="700" text-anchor="middle">Replay SRAM A/B</text>
+<text x="173.5" y="678.0" fill="#485e70" font-size="14" font-weight="400" text-anchor="middle">FP16 x</text>
+<rect x="349" y="550" width="227" height="56" rx="7" fill="#e8f2f9" stroke="#77a1be" stroke-width="1.3"/>
+<text x="462.5" y="575.0" fill="#205d8b" font-size="17" font-weight="700" text-anchor="middle">Scale 7 midpoints</text>
+<text x="462.5" y="596.0" fill="#485e70" font-size="14" font-weight="400" text-anchor="middle">Tᵢ = sₐ × midpointᵢ</text>
+<rect x="349" y="632" width="227" height="56" rx="7" fill="#f2f6f9" stroke="#9baebc" stroke-width="1.3"/>
+<text x="462.5" y="657.0" fill="#172b3d" font-size="17" font-weight="700" text-anchor="middle">Extract |x| and sign</text>
+<text x="462.5" y="678.0" fill="#485e70" font-size="14" font-weight="400" text-anchor="middle">FP16 replay data</text>
+<rect x="659" y="578" width="205" height="67" rx="7" fill="#e8f2f9" stroke="#77a1be" stroke-width="1.3"/>
+<text x="761.5" y="608.5" fill="#205d8b" font-size="17" font-weight="700" text-anchor="middle">Compare |x| to Tᵢ</text>
+<text x="761.5" y="629.5" fill="#485e70" font-size="14" font-weight="400" text-anchor="middle">Seven magnitude decisions</text>
+<rect x="922" y="578" width="190" height="67" rx="7" fill="#f2f6f9" stroke="#9baebc" stroke-width="1.3"/>
+<text x="1017.0" y="608.5" fill="#172b3d" font-size="17" font-weight="700" text-anchor="middle">FP4 encode + pack</text>
+<text x="1017.0" y="629.5" fill="#485e70" font-size="14" font-weight="400" text-anchor="middle">Tie to even</text>
+<rect x="1192" y="578" width="194" height="67" rx="7" fill="#f2f6f9" stroke="#9baebc" stroke-width="1.3"/>
+<text x="1289.0" y="608.5" fill="#172b3d" font-size="17" font-weight="700" text-anchor="middle">Row encode</text>
+<text x="1289.0" y="629.5" fill="#485e70" font-size="14" font-weight="400" text-anchor="middle">Shared by 16 PEs</text>
+<text x="788" y="534" fill="#157365" font-size="13" font-weight="700" text-anchor="middle">mode</text>
+<text x="814" y="684" fill="#485e70" font-size="13" font-weight="400" text-anchor="middle">sign</text>
+<text x="1442" y="617" fill="#172b3d" font-size="16" font-weight="700" text-anchor="start">sign, v, 3v</text>
+<path d="M300 859 L408 859" fill="none" stroke="#4d6275" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#data)"/>
+<path d="M689 859 L793 859" fill="none" stroke="#205d8b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#updated)"/>
+<path d="M1033 859 L1142 859" fill="none" stroke="#205d8b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#updated)"/>
+<path d="M1387 859 L1439 859" fill="none" stroke="#4d6275" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#data)"/>
+<path d="M174 803 L188 803 L188 825" fill="none" stroke="#4d6275" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#data)"/>
+<path d="M467 803 L548 803 L548 825" fill="none" stroke="#157365" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#meta)"/>
+<rect x="76" y="825" width="224" height="68" rx="7" fill="#f2f6f9" stroke="#9baebc" stroke-width="1.3"/>
+<text x="188.0" y="856.0" fill="#172b3d" font-size="17" font-weight="700" text-anchor="middle">Shift-add PE array</text>
+<text x="188.0" y="877.0" fill="#485e70" font-size="14" font-weight="400" text-anchor="middle">Accumulate 32 products</text>
+<rect x="408" y="825" width="281" height="68" rx="7" fill="#e8f2f9" stroke="#77a1be" stroke-width="1.3"/>
+<text x="548.5" y="856.0" fill="#205d8b" font-size="17" font-weight="700" text-anchor="middle">DeQuant</text>
+<text x="548.5" y="877.0" fill="#485e70" font-size="14" font-weight="400" text-anchor="middle">Restore scale of K32 partial sum</text>
+<rect x="793" y="825" width="240" height="68" rx="7" fill="#e8f2f9" stroke="#77a1be" stroke-width="1.3"/>
+<text x="913.0" y="856.0" fill="#205d8b" font-size="17" font-weight="700" text-anchor="middle">Truncate to 16 bits</text>
+<text x="913.0" y="877.0" fill="#485e70" font-size="14" font-weight="400" text-anchor="middle">Per K32 group</text>
+<rect x="1142" y="825" width="245" height="68" rx="7" fill="#f2f6f9" stroke="#9baebc" stroke-width="1.3"/>
+<text x="1264.5" y="856.0" fill="#172b3d" font-size="17" font-weight="700" text-anchor="middle">Cross-group CAcc</text>
+<text x="1264.5" y="877.0" fill="#485e70" font-size="14" font-weight="400" text-anchor="middle">Accumulate by output element</text>
+<text x="167" y="808" fill="#485e70" font-size="14" font-weight="700" text-anchor="end">sign, v, 3v</text>
+<text x="460" y="808" fill="#157365" font-size="14" font-weight="700" text-anchor="end">FP16 sₐ</text>
+<text x="352" y="845" fill="#485e70" font-size="14" font-weight="400" text-anchor="middle">P_g</text>
+<text x="742" y="845" fill="#205d8b" font-size="13" font-weight="400" text-anchor="middle">Scaled sum</text>
+<text x="1087" y="845" fill="#205d8b" font-size="14" font-weight="700" text-anchor="middle">16 bits</text>
+<text x="1450" y="866" fill="#172b3d" font-size="17" font-weight="700" text-anchor="start">Result</text>
+<text x="76" y="924" fill="#485e70" font-size="15" font-weight="400" text-anchor="start">Apply the weight scale when provided. The 16-bit output format and truncation rule follow the reference simulator.</text>
+</g></svg>

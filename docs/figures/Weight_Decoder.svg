@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="280" viewBox="0 0 1560 280">
+<title>Weight_Decoder</title>
+<defs>
+<marker id="arrow" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="8" markerHeight="7" orient="auto"><path d="M0 0L9 4L0 8Z" fill="#20262d"/></marker>
+<marker id="control-arrow" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="8" markerHeight="7" orient="auto"><path d="M0 0L9 4L0 8Z" fill="#4e6c8b"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Liberation Serif, Times New Roman, serif">
+<rect x="2" y="2" width="1556" height="276" fill="#f9f8f5" stroke="#cbd3db" stroke-width="1.25"/>
+<text x="23" y="40" text-anchor="start" fill="#20262d" font-size="31" font-weight="bold" font-style="normal">(c) Weight Decoder</text>
+<text x="24" y="68" text-anchor="start" fill="#4d5c6b" font-size="18" font-weight="normal" font-style="normal">16 column-shared decoders  ·  one E2M1 weight code per column</text>
+<text x="59" y="171" text-anchor="start" fill="#20262d" font-size="25" font-weight="normal" font-style="normal">w[3:0]</text>
+<polyline points="151,163 279,163" fill="none" stroke="#20262d" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="188,168 194,158" fill="none" stroke="#b52d22" stroke-width="1.55" stroke-linejoin="round"/>
+<text x="198" y="156" text-anchor="start" fill="#b52d22" font-size="17" font-weight="normal" font-style="normal">4</text>
+<polyline points="279,163 279,95 1208,95" fill="none" stroke="#20262d" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="313" y="86" text-anchor="start" fill="#20262d" font-size="20" font-weight="normal" font-style="normal">w[3]</text>
+<polyline points="1162,100 1168,90" fill="none" stroke="#b52d22" stroke-width="1.55" stroke-linejoin="round"/>
+<text x="1172" y="88" text-anchor="start" fill="#b52d22" font-size="17" font-weight="normal" font-style="normal">1</text>
+<text x="1220" y="102" text-anchor="start" fill="#20262d" font-size="22" font-weight="normal" font-style="normal">s</text>
+<text x="1229" y="108" text-anchor="start" fill="#20262d" font-size="15" font-weight="normal" font-style="normal">w</text>
+<polyline points="279,163 434,163" fill="none" stroke="#20262d" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="279" cy="163" r="4" fill="#20262d"/>
+<text x="315" y="150" text-anchor="start" fill="#20262d" font-size="20" font-weight="normal" font-style="normal">w[2:0]</text>
+<polyline points="379,168 385,158" fill="none" stroke="#b52d22" stroke-width="1.55" stroke-linejoin="round"/>
+<text x="389" y="156" text-anchor="start" fill="#b52d22" font-size="17" font-weight="normal" font-style="normal">3</text>
+<rect x="438" y="107" width="598" height="126" fill="#f1d9b2" stroke="#20262d" stroke-width="1.75"/>
+<text x="737" y="134" text-anchor="middle" fill="#20262d" font-size="23" font-weight="bold" font-style="normal">E2M1 factor LUT</text>
+<text x="484" y="158" text-anchor="middle" fill="#20262d" font-size="17" font-weight="bold" font-style="normal">mag</text>
+<text x="545" y="158" text-anchor="middle" fill="#20262d" font-size="17" font-weight="bold" font-style="normal">0</text>
+<text x="606" y="158" text-anchor="middle" fill="#20262d" font-size="17" font-weight="bold" font-style="normal">1</text>
+<text x="667" y="158" text-anchor="middle" fill="#20262d" font-size="17" font-weight="bold" font-style="normal">2</text>
+<text x="728" y="158" text-anchor="middle" fill="#20262d" font-size="17" font-weight="bold" font-style="normal">3</text>
+<text x="789" y="158" text-anchor="middle" fill="#20262d" font-size="17" font-weight="bold" font-style="normal">4</text>
+<text x="850" y="158" text-anchor="middle" fill="#20262d" font-size="17" font-weight="bold" font-style="normal">5</text>
+<text x="911" y="158" text-anchor="middle" fill="#20262d" font-size="17" font-weight="bold" font-style="normal">6</text>
+<text x="972" y="158" text-anchor="middle" fill="#20262d" font-size="17" font-weight="bold" font-style="normal">7</text>
+<text x="484" y="180" text-anchor="middle" fill="#20262d" font-size="17" font-weight="bold" font-style="normal">z</text>
+<text x="545" y="180" text-anchor="middle" fill="#20262d" font-size="17" font-weight="normal" font-style="normal">1</text>
+<text x="606" y="180" text-anchor="middle" fill="#20262d" font-size="17" font-weight="normal" font-style="normal">0</text>
+<text x="667" y="180" text-anchor="middle" fill="#20262d" font-size="17" font-weight="normal" font-style="normal">0</text>
+<text x="728" y="180" text-anchor="middle" fill="#20262d" font-size="17" font-weight="normal" font-style="normal">0</text>
+<text x="789" y="180" text-anchor="middle" fill="#20262d" font-size="17" font-weight="normal" font-style="normal">0</text>
+<text x="850" y="180" text-anchor="middle" fill="#20262d" font-size="17" font-weight="normal" font-style="normal">0</text>
+<text x="911" y="180" text-anchor="middle" fill="#20262d" font-size="17" font-weight="normal" font-style="normal">0</text>
+<text x="972" y="180" text-anchor="middle" fill="#20262d" font-size="17" font-weight="normal" font-style="normal">0</text>
+<text x="484" y="202" text-anchor="middle" fill="#20262d" font-size="17" font-weight="bold" font-style="normal">t</text>
+<text x="545" y="202" text-anchor="middle" fill="#20262d" font-size="17" font-weight="normal" font-style="normal">0</text>
+<text x="606" y="202" text-anchor="middle" fill="#20262d" font-size="17" font-weight="normal" font-style="normal">0</text>
+<text x="667" y="202" text-anchor="middle" fill="#20262d" font-size="17" font-weight="normal" font-style="normal">0</text>
+<text x="728" y="202" text-anchor="middle" fill="#20262d" font-size="17" font-weight="normal" font-style="normal">1</text>
+<text x="789" y="202" text-anchor="middle" fill="#20262d" font-size="17" font-weight="normal" font-style="normal">0</text>
+<text x="850" y="202" text-anchor="middle" fill="#20262d" font-size="17" font-weight="normal" font-style="normal">1</text>
+<text x="911" y="202" text-anchor="middle" fill="#20262d" font-size="17" font-weight="normal" font-style="normal">0</text>
+<text x="972" y="202" text-anchor="middle" fill="#20262d" font-size="17" font-weight="normal" font-style="normal">1</text>
+<text x="484" y="224" text-anchor="middle" fill="#20262d" font-size="17" font-weight="bold" font-style="normal">k</text>
+<text x="545" y="224" text-anchor="middle" fill="#20262d" font-size="17" font-weight="normal" font-style="normal">0</text>
+<text x="606" y="224" text-anchor="middle" fill="#20262d" font-size="17" font-weight="normal" font-style="normal">0</text>
+<text x="667" y="224" text-anchor="middle" fill="#20262d" font-size="17" font-weight="normal" font-style="normal">1</text>
+<text x="728" y="224" text-anchor="middle" fill="#20262d" font-size="17" font-weight="normal" font-style="normal">0</text>
+<text x="789" y="224" text-anchor="middle" fill="#20262d" font-size="17" font-weight="normal" font-style="normal">2</text>
+<text x="850" y="224" text-anchor="middle" fill="#20262d" font-size="17" font-weight="normal" font-style="normal">1</text>
+<text x="911" y="224" text-anchor="middle" fill="#20262d" font-size="17" font-weight="normal" font-style="normal">3</text>
+<text x="972" y="224" text-anchor="middle" fill="#20262d" font-size="17" font-weight="normal" font-style="normal">2</text>
+<polyline points="1036,135 1208,135" fill="none" stroke="#20262d" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="1162,140 1168,130" fill="none" stroke="#b52d22" stroke-width="1.55" stroke-linejoin="round"/>
+<text x="1172" y="128" text-anchor="start" fill="#b52d22" font-size="17" font-weight="normal" font-style="normal">1</text>
+<text x="1220" y="142" text-anchor="start" fill="#20262d" font-size="22" font-weight="normal" font-style="normal">z</text>
+<text x="1274" y="142" text-anchor="start" fill="#4d5c6b" font-size="19" font-weight="normal" font-style="normal">zero</text>
+<polyline points="1036,170 1208,170" fill="none" stroke="#20262d" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="1162,175 1168,165" fill="none" stroke="#b52d22" stroke-width="1.55" stroke-linejoin="round"/>
+<text x="1172" y="163" text-anchor="start" fill="#b52d22" font-size="17" font-weight="normal" font-style="normal">1</text>
+<text x="1220" y="177" text-anchor="start" fill="#20262d" font-size="22" font-weight="normal" font-style="normal">t</text>
+<text x="1274" y="177" text-anchor="start" fill="#4d5c6b" font-size="19" font-weight="normal" font-style="normal">select v / 3v</text>
+<polyline points="1036,205 1208,205" fill="none" stroke="#20262d" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="1162,210 1168,200" fill="none" stroke="#b52d22" stroke-width="1.55" stroke-linejoin="round"/>
+<text x="1172" y="198" text-anchor="start" fill="#b52d22" font-size="17" font-weight="normal" font-style="normal">2</text>
+<text x="1220" y="212" text-anchor="start" fill="#20262d" font-size="22" font-weight="normal" font-style="normal">k</text>
+<text x="1274" y="212" text-anchor="start" fill="#4d5c6b" font-size="19" font-weight="normal" font-style="normal">shift amount</text>
+<text x="740" y="261" text-anchor="middle" fill="#20262d" font-size="22" font-weight="normal" font-style="normal">b = (1 − z)(1 + 2t) × 2ᵏ      ·      |w| = b / 2</text>
+</g>
+</svg>

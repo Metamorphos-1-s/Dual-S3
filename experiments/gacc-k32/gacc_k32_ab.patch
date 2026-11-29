@@ -1,0 +1,201 @@
+diff --git a/rtl/datapath/signed_magnitude_accum.sv b/rtl/datapath/signed_magnitude_accum.sv
+--- a/rtl/datapath/signed_magnitude_accum.sv
++++ b/rtl/datapath/signed_magnitude_accum.sv
+@@ -1,7 +1,8 @@
+ // Exact GAcc update for one already-reduced unsigned product magnitude.
+ module signed_magnitude_accum #(
+   parameter int GACC_W = 16,
+-  parameter int MAG_W  = 9
++  parameter int MAG_W  = 9,
++  parameter bit SPLIT_UPDATE = 1'b0
+ ) (
+   input  logic                     clk,
+   input  logic                     rst_n,
+@@ -15,8 +16,6 @@
+   output logic signed [GACC_W-1:0] group_sum_o
+ );
+ 
+-  logic signed [GACC_W-1:0] magnitude_s;
+-  logic signed [GACC_W-1:0] delta_s;
+   logic signed [GACC_W-1:0] acc_next;
+ 
+   initial begin
+@@ -24,11 +23,34 @@
+       $error("GACC_W must be greater than MAG_W");
+   end
+ 
+-  always_comb begin
+-    magnitude_s = $signed({{(GACC_W-MAG_W){1'b0}}, magnitude_i});
+-    delta_s     = product_sign_i ? -magnitude_s : magnitude_s;
+-    acc_next    = acc_o + delta_s;
+-  end
++  generate
++    if (SPLIT_UPDATE) begin : gen_split_update
++      localparam int HI_W = GACC_W - MAG_W;
++      logic [MAG_W:0] low_sum;
++      logic [HI_W-1:0] high_acc, propagate;
++      logic step_high;
++
++      // For a subtraction, the carry out of the low bits means no borrow.
++      assign low_sum = {1'b0, acc_o[MAG_W-1:0]}
++                     + {1'b0, magnitude_i ^ {MAG_W{product_sign_i}}}
++                     + {{MAG_W{1'b0}}, product_sign_i};
++      assign step_high = low_sum[MAG_W] ^ product_sign_i;
++      assign high_acc = acc_o[GACC_W-1:MAG_W];
++      // Increment propagates through ones. Decrement propagates through zeros.
++      assign propagate = high_acc ^ {HI_W{product_sign_i}};
++      assign acc_next[MAG_W-1:0] = low_sum[MAG_W-1:0];
++      assign acc_next[MAG_W] = high_acc[0] ^ step_high;
++      for (genvar bit_idx = 1; bit_idx < HI_W; bit_idx++) begin : gen_high_bit
++        assign acc_next[MAG_W+bit_idx] =
++            high_acc[bit_idx] ^ (step_high & (&propagate[bit_idx-1:0]));
++      end
++    end else begin : gen_original_update
++      logic signed [GACC_W-1:0] magnitude_s, delta_s;
++      assign magnitude_s = $signed({{(GACC_W-MAG_W){1'b0}}, magnitude_i});
++      assign delta_s = product_sign_i ? -magnitude_s : magnitude_s;
++      assign acc_next = acc_o + delta_s;
++    end
++  endgenerate
+ 
+   always_ff @(posedge clk or negedge rst_n) begin
+     if (!rst_n) begin
+diff --git a/rtl/pe/mixshift_row_triple_pe_core.sv b/rtl/pe/mixshift_row_triple_pe_core.sv
+--- a/rtl/pe/mixshift_row_triple_pe_core.sv
++++ b/rtl/pe/mixshift_row_triple_pe_core.sv
+@@ -1,7 +1,9 @@
+ // C8-Fused-v3 PE core.  v and 3v are row/cluster shared, so each PE performs
+ // only one exact family/scale selection before its signed accumulator.
+ module mixshift_row_triple_pe_core #(
+-  parameter int GACC_W = 16
++  parameter int GACC_W = 16,
++  parameter int LOCAL_GACC_W = GACC_W,
++  parameter bit GACC_SPLIT_UPDATE = 1'b0
+ ) (
+   input  logic                     clk,
+   input  logic                     rst_n,
+@@ -22,6 +24,11 @@
+ 
+   logic [8:0] product_magnitude;
+   logic       product_sign;
++  logic signed [LOCAL_GACC_W-1:0] local_acc, local_group_sum;
++
++  assign acc_o = {{(GACC_W-LOCAL_GACC_W){local_acc[LOCAL_GACC_W-1]}}, local_acc};
++  assign group_sum_o =
++      {{(GACC_W-LOCAL_GACC_W){local_group_sum[LOCAL_GACC_W-1]}}, local_group_sum};
+ 
+   rowfactor_product_select u_product_select (
+     .act_basis_i         (act_basis_i),
+@@ -35,8 +42,9 @@
+   assign product_sign = act_sign_i ^ weight_sign_i;
+ 
+   signed_magnitude_accum #(
+-    .GACC_W (GACC_W),
+-    .MAG_W  (9)
++    .GACC_W       (LOCAL_GACC_W),
++    .MAG_W        (9),
++    .SPLIT_UPDATE (GACC_SPLIT_UPDATE)
+   ) u_accum (
+     .clk            (clk),
+     .rst_n          (rst_n),
+@@ -45,9 +53,9 @@
+     .group_last_i   (group_last_i),
+     .product_sign_i (product_sign),
+     .magnitude_i    (product_magnitude),
+-    .acc_o          (acc_o),
++    .acc_o          (local_acc),
+     .group_valid_o  (group_valid_o),
+-    .group_sum_o    (group_sum_o)
++    .group_sum_o    (local_group_sum)
+   );
+ 
+ endmodule
+diff --git a/rtl/array/mixshift_array_boundary_pipeline.sv b/rtl/array/mixshift_array_boundary_pipeline.sv
+--- a/rtl/array/mixshift_array_boundary_pipeline.sv
++++ b/rtl/array/mixshift_array_boundary_pipeline.sv
+@@ -16,7 +16,9 @@
+   parameter int GACC_W        = 16,
+   parameter bit FUSED_ACCUM   = 1'b0,
+   parameter bit SINGLE_SELECT_FUSED = 1'b0,
+-  parameter bit ROW_TRIPLE_FUSED = 1'b0
++  parameter bit ROW_TRIPLE_FUSED = 1'b0,
++  parameter bit S3_GACC_SPLIT = 1'b0,
++  parameter bit S3_GACC_NARROW = 1'b0
+ ) (
+   input  logic                                           clk,
+   input  logic                                           rst_n,
+@@ -71,6 +73,10 @@
+   logic [PES*GACC_W-1:0] pe_group_sum;
+ 
+   initial begin
++    if ((S3_GACC_SPLIT || S3_GACC_NARROW) && !ROW_TRIPLE_FUSED)
++      $error("S3 GAcc options require RowTriple");
++    if (S3_GACC_NARROW && ((GROUP_SIZE != 32) || (GACC_W != 16)))
++      $error("Narrow S3 GAcc requires K32 and a 16-bit output contract");
+     if ((ROWS < 1) || (COLS < 1) || (CLUSTER_COLS < 1))
+       $error("ROWS, COLS and CLUSTER_COLS must be positive");
+     if ((COLS % CLUSTER_COLS) != 0)
+@@ -257,8 +263,11 @@
+             .group_sum_o    (pe_group_sum[P*GACC_W +: GACC_W])
+           );
+         end else if (ROW_TRIPLE_FUSED) begin : gen_row_triple_pe
++          // Maximum magnitude is 24*12=288, so K32 stays within +/-9216.
+           mixshift_row_triple_pe_core #(
+-            .GACC_W (GACC_W)
++            .GACC_W            (GACC_W),
++            .LOCAL_GACC_W      (S3_GACC_NARROW ? 15 : GACC_W),
++            .GACC_SPLIT_UPDATE (S3_GACC_SPLIT)
+           ) u_pe_core (
+             .clk            (clk),
+             .rst_n          (rst_n),
+diff --git a/rtl/top/mixshift_array16x16_flat_c16_row_triple_top.sv b/rtl/top/mixshift_array16x16_flat_c16_row_triple_top.sv
+--- a/rtl/top/mixshift_array16x16_flat_c16_row_triple_top.sv
++++ b/rtl/top/mixshift_array16x16_flat_c16_row_triple_top.sv
+@@ -6,7 +6,9 @@
+ // all 16 PEs in its column.
+ module mixshift_array16x16_flat_c16_row_triple_top #(
+   parameter int GROUP_SIZE = 32,
+-  parameter int GACC_W     = 16
++  parameter int GACC_W     = 16,
++  parameter bit S3_GACC_SPLIT = 1'b0,
++  parameter bit S3_GACC_NARROW = 1'b0
+ ) (
+   input  logic                     clk,
+   input  logic                     rst_n,
+@@ -24,6 +26,8 @@
+     .CLUSTER_COLS     (16),
+     .GROUP_SIZE       (GROUP_SIZE),
+     .GACC_W           (GACC_W),
+-    .ROW_TRIPLE_FUSED (1'b1)
++    .ROW_TRIPLE_FUSED (1'b1),
++    .S3_GACC_SPLIT    (S3_GACC_SPLIT),
++    .S3_GACC_NARROW   (S3_GACC_NARROW)
+   ) u_array (.*);
+ endmodule
+diff --git a/rtl/sixway_dual3/sixway_dual_s3_e2e_top.sv b/rtl/sixway_dual3/sixway_dual_s3_e2e_top.sv
+--- a/rtl/sixway_dual3/sixway_dual_s3_e2e_top.sv
++++ b/rtl/sixway_dual3/sixway_dual_s3_e2e_top.sv
+@@ -19,7 +19,9 @@
+   parameter int SCALE_W = 8,
+   parameter int DEQUANT_LANES = 8,
+   parameter int RATIO_NUM = 2,
+-  parameter int RATIO_DEN = 1
++  parameter int RATIO_DEN = 1,
++  parameter bit S3_GACC_SPLIT = 1'b0,
++  parameter bit S3_GACC_NARROW = 1'b0
+ ) (
+   input  logic                             clk,
+   input  logic                             rst_n,
+@@ -149,8 +151,10 @@
+   end
+ 
+   mixshift_array16x16_flat_c16_row_triple_top #(
+-    .GROUP_SIZE (GROUP_SIZE),
+-    .GACC_W     (GACC_W)
++    .GROUP_SIZE     (GROUP_SIZE),
++    .GACC_W         (GACC_W),
++    .S3_GACC_SPLIT  (S3_GACC_SPLIT),
++    .S3_GACC_NARROW (S3_GACC_NARROW)
+   ) u_array (
+     .clk             (clk),
+     .rst_n           (rst_n),

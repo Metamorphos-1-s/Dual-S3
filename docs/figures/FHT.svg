@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="307" viewBox="0 0 1560 307">
+<title>FHT</title>
+<defs>
+<marker id="arrow" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="8" markerHeight="7" orient="auto"><path d="M0 0L9 4L0 8Z" fill="#20262d"/></marker>
+<marker id="control-arrow" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="8" markerHeight="7" orient="auto"><path d="M0 0L9 4L0 8Z" fill="#4e6c8b"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Liberation Serif, Times New Roman, serif">
+<rect x="2" y="2" width="1556" height="303" fill="#f6f8fa" stroke="#cbd3db" stroke-width="1.25"/>
+<text x="23" y="40" text-anchor="start" fill="#20262d" font-size="31" font-weight="bold" font-style="normal">(a) FHT rotation</text>
+<text x="24" y="68" text-anchor="start" fill="#4d5c6b" font-size="18" font-weight="normal" font-style="normal">One engine reused across rows  ·  8 samples per engine beat</text>
+<rect x="126" y="115" width="157" height="74" fill="#dce9f5" stroke="#20262d" stroke-width="1.75"/>
+<text x="204.5" y="145.82" text-anchor="middle" fill="#20262d" font-size="22" font-weight="normal" font-style="normal">FP16 unpack</text>
+<text x="204.5" y="171.82" text-anchor="middle" fill="#20262d" font-size="22" font-weight="normal" font-style="normal">to signed Q24</text>
+<rect x="351" y="115" width="150" height="74" fill="#dce9f5" stroke="#20262d" stroke-width="1.75"/>
+<text x="426.0" y="145.82" text-anchor="middle" fill="#20262d" font-size="22" font-weight="normal" font-style="normal">Source SRAM</text>
+<text x="426.0" y="171.82" text-anchor="middle" fill="#20262d" font-size="22" font-weight="normal" font-style="normal">8 banks</text>
+<rect x="553" y="92" width="425" height="117" fill="#edf4fb" stroke="#20262d" stroke-width="1.75"/>
+<text x="765.5" y="119" text-anchor="middle" fill="#20262d" font-size="22" font-weight="bold" font-style="normal">8-lane butterfly pipeline</text>
+<rect x="572" y="132" width="106" height="43" fill="#dce9f5" stroke="#20262d" stroke-width="1.75"/>
+<text x="625.0" y="148.46" text-anchor="middle" fill="#20262d" font-size="16" font-weight="normal" font-style="normal">d = 1</text>
+<text x="625.0" y="168.46" text-anchor="middle" fill="#20262d" font-size="16" font-weight="normal" font-style="normal">register</text>
+<rect x="710" y="132" width="106" height="43" fill="#dce9f5" stroke="#20262d" stroke-width="1.75"/>
+<text x="763.0" y="148.46" text-anchor="middle" fill="#20262d" font-size="16" font-weight="normal" font-style="normal">d = 2</text>
+<text x="763.0" y="168.46" text-anchor="middle" fill="#20262d" font-size="16" font-weight="normal" font-style="normal">register</text>
+<rect x="848" y="132" width="106" height="43" fill="#dce9f5" stroke="#20262d" stroke-width="1.75"/>
+<text x="901.0" y="148.46" text-anchor="middle" fill="#20262d" font-size="16" font-weight="normal" font-style="normal">d = 4</text>
+<text x="901.0" y="168.46" text-anchor="middle" fill="#20262d" font-size="16" font-weight="normal" font-style="normal">register</text>
+<polyline points="678,152 706,152" fill="none" stroke="#20262d" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="816,152 844,152" fill="none" stroke="#20262d" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="765" y="196" text-anchor="middle" fill="#4d5c6b" font-size="18" font-weight="normal" font-style="normal">4 butterflies per stage: x + y, x − y</text>
+<rect x="1032" y="115" width="155" height="74" fill="#dce9f5" stroke="#20262d" stroke-width="1.75"/>
+<text x="1109.5" y="146.39" text-anchor="middle" fill="#20262d" font-size="19" font-weight="normal" font-style="normal">Destination SRAM</text>
+<text x="1109.5" y="169.39" text-anchor="middle" fill="#20262d" font-size="19" font-weight="normal" font-style="normal">8 banks</text>
+<rect x="1254" y="115" width="171" height="74" fill="#dce9f5" stroke="#20262d" stroke-width="1.75"/>
+<text x="1339.5" y="145.82" text-anchor="middle" fill="#20262d" font-size="22" font-weight="normal" font-style="normal">1/√N scale</text>
+<text x="1339.5" y="171.82" text-anchor="middle" fill="#20262d" font-size="22" font-weight="normal" font-style="normal">FP16 RTNE</text>
+<text x="30" y="159" text-anchor="start" fill="#20262d" font-size="21" font-weight="normal" font-style="normal">FP16 in</text>
+<text x="1531" y="159" text-anchor="end" fill="#20262d" font-size="21" font-weight="normal" font-style="normal">FP16 out</text>
+<polyline points="95,152 122,152" fill="none" stroke="#20262d" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="283,152 347,152" fill="none" stroke="#20262d" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="501,152 550,152" fill="none" stroke="#20262d" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="978,152 1028,152" fill="none" stroke="#20262d" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="1187,152 1250,152" fill="none" stroke="#20262d" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="1425,152 1453,152" fill="none" stroke="#20262d" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="100,157 106,147" fill="none" stroke="#b52d22" stroke-width="1.55" stroke-linejoin="round"/>
+<text x="110" y="145" text-anchor="start" fill="#b52d22" font-size="17" font-weight="normal" font-style="normal">16</text>
+<polyline points="302,157 308,147" fill="none" stroke="#b52d22" stroke-width="1.55" stroke-linejoin="round"/>
+<text x="312" y="145" text-anchor="start" fill="#b52d22" font-size="17" font-weight="normal" font-style="normal">41</text>
+<polyline points="513,157 519,147" fill="none" stroke="#b52d22" stroke-width="1.55" stroke-linejoin="round"/>
+<text x="523" y="145" text-anchor="start" fill="#b52d22" font-size="17" font-weight="normal" font-style="normal">53</text>
+<polyline points="990,157 996,147" fill="none" stroke="#b52d22" stroke-width="1.55" stroke-linejoin="round"/>
+<text x="1000" y="145" text-anchor="start" fill="#b52d22" font-size="17" font-weight="normal" font-style="normal">53</text>
+<polyline points="1207,157 1213,147" fill="none" stroke="#b52d22" stroke-width="1.55" stroke-linejoin="round"/>
+<text x="1217" y="145" text-anchor="start" fill="#b52d22" font-size="17" font-weight="normal" font-style="normal">53</text>
+<polyline points="1427,157 1433,147" fill="none" stroke="#b52d22" stroke-width="1.55" stroke-linejoin="round"/>
+<text x="1437" y="145" text-anchor="start" fill="#b52d22" font-size="17" font-weight="normal" font-style="normal">16</text>
+<polyline points="1108,190 1108,241 426,241 426,194" fill="none" stroke="#4e6c8b" stroke-width="2" stroke-linejoin="round" marker-end="url(#control-arrow)" stroke-dasharray="7 6"/>
+<text x="767" y="266" text-anchor="middle" fill="#4e6c8b" font-size="20" font-weight="normal" font-style="normal">Swap A/B roles after each pass drains</text>
+<text x="25" y="289" text-anchor="start" fill="#4d5c6b" font-size="18" font-weight="normal" font-style="normal">N = 64 uses two passes through the same pipeline. Labels on buses give bit width per lane.</text>
+</g>
+</svg>

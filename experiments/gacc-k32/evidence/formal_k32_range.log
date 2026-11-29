@@ -1,0 +1,216 @@
+
+-- Running command `read_verilog -sv tb/formal_k32_range.sv; prep -top formal_k32_range; sat -verify -set legal 1 -prove proven 1' --
+
+1. Executing Verilog-2005 frontend: tb/formal_k32_range.sv
+Parsing SystemVerilog input from `tb/formal_k32_range.sv' to AST representation.
+Generating RTLIL representation for module `\formal_k32_range'.
+Successfully finished Verilog frontend.
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \formal_k32_range
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \formal_k32_range
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module formal_k32_range.
+
+2.3. Executing FUTURE pass.
+
+2.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module formal_k32_range.
+
+2.5. Executing CHECK pass (checking for obvious problems).
+Checking module formal_k32_range...
+Found and reported 0 problems.
+
+2.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \formal_k32_range..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~1 debug messages>
+
+2.7. Executing OPT pass (performing simple optimizations).
+
+2.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module formal_k32_range.
+
+2.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\formal_k32_range'.
+Computing hashes of 20 cells of `\formal_k32_range'.
+Finding duplicate cells in `\formal_k32_range'.
+Removed a total of 0 cells.
+
+2.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \formal_k32_range..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~4 debug messages>
+
+2.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \formal_k32_range.
+Performed a total of 0 changes.
+
+2.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\formal_k32_range'.
+Computing hashes of 20 cells of `\formal_k32_range'.
+Finding duplicate cells in `\formal_k32_range'.
+Removed a total of 0 cells.
+
+2.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \formal_k32_range..
+
+2.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module formal_k32_range.
+
+2.7.8. Finished fast OPT passes. (There is nothing left to do.)
+
+2.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 11 bits (of 17) from port A of cell formal_k32_range.$mul$tb/formal_k32_range.sv:10$1 ($mul).
+Removed top 7 bits (of 17) from port B of cell formal_k32_range.$mul$tb/formal_k32_range.sv:10$1 ($mul).
+Converting cell formal_k32_range.$mul$tb/formal_k32_range.sv:10$1 ($mul) from signed to unsigned.
+Removed top 1 bits (of 17) from port Y of cell formal_k32_range.$mul$tb/formal_k32_range.sv:10$1 ($mul).
+Removed top 1 bits (of 6) from port A of cell formal_k32_range.$mul$tb/formal_k32_range.sv:10$1 ($mul).
+Removed top 1 bits (of 10) from port B of cell formal_k32_range.$mul$tb/formal_k32_range.sv:10$1 ($mul).
+Removed top 2 bits (of 16) from port Y of cell formal_k32_range.$mul$tb/formal_k32_range.sv:10$1 ($mul).
+Removed top 7 bits (of 17) from port A of cell formal_k32_range.$neg$tb/formal_k32_range.sv:13$2 ($neg).
+Converting cell formal_k32_range.$neg$tb/formal_k32_range.sv:13$2 ($neg) from signed to unsigned.
+Removed top 1 bits (of 10) from port A of cell formal_k32_range.$neg$tb/formal_k32_range.sv:13$2 ($neg).
+Removed top 1 bits (of 17) from port A of cell formal_k32_range.$add$tb/formal_k32_range.sv:13$4 ($add).
+Removed top 2 bits (of 17) from port A of cell formal_k32_range.$add$tb/formal_k32_range.sv:14$5 ($add).
+Removed top 7 bits (of 17) from port B of cell formal_k32_range.$add$tb/formal_k32_range.sv:14$5 ($add).
+Converting cell formal_k32_range.$add$tb/formal_k32_range.sv:14$5 ($add) from signed to unsigned.
+Removed top 1 bits (of 17) from port Y of cell formal_k32_range.$add$tb/formal_k32_range.sv:14$5 ($add).
+Removed top 1 bits (of 15) from port A of cell formal_k32_range.$add$tb/formal_k32_range.sv:14$5 ($add).
+Removed top 1 bits (of 10) from port B of cell formal_k32_range.$add$tb/formal_k32_range.sv:14$5 ($add).
+Removed top 1 bits (of 16) from port Y of cell formal_k32_range.$add$tb/formal_k32_range.sv:14$5 ($add).
+Removed top 5 bits (of 15) from port A of cell formal_k32_range.$neg$tb/formal_k32_range.sv:16$6 ($neg).
+Converting cell formal_k32_range.$neg$tb/formal_k32_range.sv:16$6 ($neg) from signed to unsigned.
+Removed top 1 bits (of 10) from port A of cell formal_k32_range.$neg$tb/formal_k32_range.sv:16$6 ($neg).
+Removed top 2 bits (of 17) from port A of cell formal_k32_range.$neg$tb/formal_k32_range.sv:17$9 ($neg).
+Converting cell formal_k32_range.$neg$tb/formal_k32_range.sv:17$9 ($neg) from signed to unsigned.
+Removed top 1 bits (of 15) from port A of cell formal_k32_range.$neg$tb/formal_k32_range.sv:17$9 ($neg).
+Removed top 1 bits (of 17) from port A of cell formal_k32_range.$ge$tb/formal_k32_range.sv:17$10 ($ge).
+Removed top 1 bits (of 17) from port A of cell formal_k32_range.$le$tb/formal_k32_range.sv:17$11 ($le).
+Removed top 2 bits (of 17) from port B of cell formal_k32_range.$le$tb/formal_k32_range.sv:17$11 ($le).
+Removed top 1 bits (of 17) from port A of cell formal_k32_range.$neg$tb/formal_k32_range.sv:18$15 ($neg).
+Converting cell formal_k32_range.$neg$tb/formal_k32_range.sv:18$15 ($neg) from signed to unsigned.
+Removed top 1 bits (of 16) from port A of cell formal_k32_range.$neg$tb/formal_k32_range.sv:18$15 ($neg).
+Removed top 1 bits (of 17) from port B of cell formal_k32_range.$le$tb/formal_k32_range.sv:18$17 ($le).
+Removed top 2 bits (of 17) from port B of cell formal_k32_range.$eq$tb/formal_k32_range.sv:19$19 ($eq).
+Removed top 2 bits (of 17) from wire formal_k32_range.next_bound.
+Removed top 3 bits (of 17) from wire formal_k32_range.bound.
+
+2.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \formal_k32_range..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+2.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.11. Executing OPT pass (performing simple optimizations).
+
+2.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module formal_k32_range.
+
+2.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\formal_k32_range'.
+Computing hashes of 20 cells of `\formal_k32_range'.
+Finding duplicate cells in `\formal_k32_range'.
+Removed a total of 0 cells.
+
+2.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \formal_k32_range..
+
+2.11.4. Finished fast OPT passes.
+
+2.12. Executing SORT pass.
+
+2.13. Printing statistics.
+
+=== formal_k32_range ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       26 wires
+      234 wire bits
+       12 public wires
+      128 public wire bits
+        6 ports
+       33 port bits
+       20 cells
+        3   $add
+        1   $eq
+        2   $ge
+        3   $le
+        4   $logic_and
+        1   $mul
+        2   $mux
+        4   $neg
+
+2.14. Executing CHECK pass (checking for obvious problems).
+Checking module formal_k32_range...
+Found and reported 0 problems.
+
+3. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \legal = 1'1
+Final constraint equation: \legal = 1'1
+Imported 20 cells to SAT database.
+Import proof-constraint: \proven = 1'1
+Final proof equation: \proven = 1'1
+
+Solving problem with 2078 variables and 5818 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: 5f39a06dd8, time: 0.07s, user: 0.07s, system: 0.00s
+Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 78% 1x sat (0 sec), 5% 2x check (0 sec), ...

@@ -1,0 +1,16 @@
+{
+  "reference/rtl/fp16_dual_codebook_frontend_sram.sv": "3bede329bd1d5cc3d4c5dab430edd6267fb4520f5aef2e23a576f8ad985fafcf",
+  "reference/rtl/fp16_abs_to_fixed.sv": "d490c060c6a4cf347f0bae729c9ccd38f5c8972681a556889445e5f5b3425802",
+  "reference/rtl/fp16_pow2_fp4_quantizer.sv": "d73be7c04d3c327893da5e2c1dea209924e9ae693b41647cd90e4f65ca2b5356",
+  "reference/rtl/fp16_group_hssram.sv": "e03689f87bc10a4f3a076a72326c0ea0a288dfabf5a767f60b95f81fbd5f6145",
+  "reference/model/e2e_pow2_model.py": "d17bd4384ed50abfd7a252691d939a7525f1d4c7a88422fb29e43c6219bfecda",
+  "reference/model/fp4_formats.py": "3b06f0ccbea09d4d79280f2ac8bdd9130737c22c29985240582a27475cb91933",
+  "reference/pe/group_counter.sv": "20db4e250550c4e957c4e653a4f3c7b2475852a40ebe3685563c67e89b3862ad",
+  "reference/pe/fp4_act_basis_decode.sv": "49ef18a0d806b1d4a1dd28ec5d7661fe6aa6687308085cf36b3bae6c98c7ac03",
+  "reference/pe/fp4_e2m1_weight_row_triple_decode.sv": "329768f4ec776f9191878603c3146b282a2ff7da8a66b2537137663c42df77c3",
+  "reference/pe/mixshift_row_triple_pe_core.sv": "7e2e3d7a74c303cfbf7ea81992256eb7556085ed43f72f42f0f6574737e2efec",
+  "reference/pe/mixshift_row_triple_pe.sv": "818a0dffda45bc6f3c18c827be1aab7383d9f79b26a2284539bbd9a7d7770740",
+  "reference/pe/rowfactor_product_select.sv": "68f0820c54fe0cfa59bf7ab52cc8bd78ac0e18c9f41be6e87d69d4bb6aab238e",
+  "reference/pe/signed_magnitude_accum.sv": "3b429901ed508bab02a4b032d37bef00904524059eb674723ef2d9c04d2848cd",
+  "reference/pe/row_triple_gen.sv": "aa9cb1f16859d7c69c3d0db430d56ce069ab2050ad0b057c4d7dab1bfd9cb4ff"
+}

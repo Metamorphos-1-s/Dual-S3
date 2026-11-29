@@ -1,0 +1,19 @@
+Generated 63488 scale and 605824 quant vectors
+Generated two E2E tiles (K=4608 and K=96), quant/group/DeQuant/FP16 goldens
+SCALE_PASS 63488 exhaustive cases
+QUANT_PASS 605824 cases
+ALIGN_PASS 24400 cases
+- tb/tb_numeric.sv:68: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.49
+- Verilator: $finish at 694us; walltime 0.609 s; speed 1.154 ms/s
+- Verilator: cpu 0.601 s on 1 threads; allocated 6 MB
+CACC_EXTREMA_PASS 144 groups: -4718592 and 4718448; terminal overlap and clear
+- tb/tb_cacc_extrema.sv:57: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.49
+- Verilator: $finish at 297ns; walltime 0.000 s; speed 2.090 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 6 MB
+E2E_PASS K4608+K96 accepted=4704 groups=147 outputs=512 K4608_input_cycles=4608
+- tb/tb_e2e.sv:109: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.49
+- Verilator: $finish at 5us; walltime 0.079 s; speed 61.394 us/s
+- Verilator: cpu 0.079 s on 1 threads; allocated 7 MB

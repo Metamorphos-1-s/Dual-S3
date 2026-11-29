@@ -1,0 +1,227 @@
+{
+  "pe": {
+    "orig": {
+      "gates": 209,
+      "register_bits": 33,
+      "max_comb_levels": 24,
+      "gate_types": {
+        "$_NAND_": 33,
+        "$_NOR_": 36,
+        "$_NOT_": 56,
+        "$_XOR_": 15,
+        "$_XNOR_": 26,
+        "$_AOI3_": 21,
+        "$_OAI4_": 5,
+        "$_NMUX_": 5,
+        "$_OAI3_": 10,
+        "$_MUX_": 1,
+        "$_AOI4_": 1
+      },
+      "register_types": {
+        "$_DFFE_PN0P_": 32,
+        "$_DFF_PN0_": 1
+      }
+    },
+    "split": {
+      "gates": 198,
+      "register_bits": 33,
+      "max_comb_levels": 25,
+      "gate_types": {
+        "$_NAND_": 31,
+        "$_NOR_": 40,
+        "$_NOT_": 52,
+        "$_OAI4_": 3,
+        "$_AOI3_": 12,
+        "$_XNOR_": 27,
+        "$_OAI3_": 12,
+        "$_XOR_": 9,
+        "$_NMUX_": 5,
+        "$_MUX_": 2,
+        "$_AOI4_": 5
+      },
+      "register_types": {
+        "$_DFFE_PN0P_": 32,
+        "$_DFF_PN0_": 1
+      }
+    },
+    "narrow": {
+      "gates": 197,
+      "register_bits": 31,
+      "max_comb_levels": 23,
+      "gate_types": {
+        "$_NAND_": 36,
+        "$_NOR_": 29,
+        "$_NOT_": 51,
+        "$_XNOR_": 24,
+        "$_XOR_": 15,
+        "$_AOI3_": 17,
+        "$_AOI4_": 8,
+        "$_MUX_": 4,
+        "$_OAI3_": 10,
+        "$_NMUX_": 2,
+        "$_OAI4_": 1
+      },
+      "register_types": {
+        "$_DFFE_PN0P_": 30,
+        "$_DFF_PN0_": 1
+      }
+    },
+    "both": {
+      "gates": 190,
+      "register_bits": 31,
+      "max_comb_levels": 25,
+      "gate_types": {
+        "$_NAND_": 28,
+        "$_NOR_": 37,
+        "$_NOT_": 51,
+        "$_AOI4_": 8,
+        "$_OAI4_": 2,
+        "$_XNOR_": 26,
+        "$_XOR_": 9,
+        "$_OAI3_": 11,
+        "$_AOI3_": 12,
+        "$_NMUX_": 4,
+        "$_MUX_": 2
+      },
+      "register_types": {
+        "$_DFFE_PN0P_": 30,
+        "$_DFF_PN0_": 1
+      }
+    },
+    "stock": {
+      "gates": 209,
+      "register_bits": 33,
+      "max_comb_levels": 24,
+      "gate_types": {
+        "$_NAND_": 33,
+        "$_NOR_": 36,
+        "$_NOT_": 56,
+        "$_XOR_": 15,
+        "$_XNOR_": 26,
+        "$_AOI3_": 21,
+        "$_OAI4_": 5,
+        "$_NMUX_": 5,
+        "$_OAI3_": 10,
+        "$_MUX_": 1,
+        "$_AOI4_": 1
+      },
+      "register_types": {
+        "$_DFFE_PN0P_": 32,
+        "$_DFF_PN0_": 1
+      }
+    }
+  },
+  "array16x16": {
+    "orig": {
+      "gates": 47027,
+      "register_bits": 8198,
+      "max_comb_levels": 29,
+      "gate_types": {
+        "$_NAND_": 3941,
+        "$_NOR_": 10535,
+        "$_NOT_": 12597,
+        "$_OAI3_": 3277,
+        "$_AOI3_": 3463,
+        "$_OAI4_": 382,
+        "$_AOI4_": 1576,
+        "$_XOR_": 3922,
+        "$_XNOR_": 6167,
+        "$_NMUX_": 1132,
+        "$_MUX_": 35
+      },
+      "register_types": {
+        "$_DFFE_PN0P_": 8197,
+        "$_DFF_PN0_": 1
+      }
+    },
+    "split": {
+      "gates": 42371,
+      "register_bits": 8198,
+      "max_comb_levels": 32,
+      "gate_types": {
+        "$_NAND_": 4120,
+        "$_NOR_": 10937,
+        "$_NOT_": 9700,
+        "$_OAI3_": 2483,
+        "$_AOI3_": 2283,
+        "$_OAI4_": 592,
+        "$_XNOR_": 7732,
+        "$_AOI4_": 1133,
+        "$_XOR_": 2015,
+        "$_NMUX_": 897,
+        "$_MUX_": 479
+      },
+      "register_types": {
+        "$_DFFE_PN0P_": 8197,
+        "$_DFF_PN0_": 1
+      }
+    },
+    "narrow": {
+      "gates": 44744,
+      "register_bits": 7686,
+      "max_comb_levels": 28,
+      "gate_types": {
+        "$_NAND_": 3858,
+        "$_NOR_": 10130,
+        "$_NOT_": 11579,
+        "$_OAI3_": 3081,
+        "$_AOI3_": 3472,
+        "$_AOI4_": 1610,
+        "$_NMUX_": 1073,
+        "$_OAI4_": 340,
+        "$_XOR_": 3621,
+        "$_XNOR_": 5938,
+        "$_MUX_": 42
+      },
+      "register_types": {
+        "$_DFFE_PN0P_": 7685,
+        "$_DFF_PN0_": 1
+      }
+    },
+    "both": {
+      "gates": 42839,
+      "register_bits": 7686,
+      "max_comb_levels": 30,
+      "gate_types": {
+        "$_NAND_": 3416,
+        "$_NOR_": 10849,
+        "$_NOT_": 10119,
+        "$_OAI3_": 3677,
+        "$_AOI3_": 3028,
+        "$_XNOR_": 6612,
+        "$_AOI4_": 1515,
+        "$_XOR_": 2409,
+        "$_OAI4_": 387,
+        "$_NMUX_": 800,
+        "$_MUX_": 27
+      },
+      "register_types": {
+        "$_DFFE_PN0P_": 7685,
+        "$_DFF_PN0_": 1
+      }
+    },
+    "stock": {
+      "gates": 46989,
+      "register_bits": 8198,
+      "max_comb_levels": 29,
+      "gate_types": {
+        "$_NAND_": 3803,
+        "$_NOR_": 10665,
+        "$_NOT_": 12537,
+        "$_OAI3_": 3275,
+        "$_AOI3_": 3486,
+        "$_NMUX_": 1085,
+        "$_AOI4_": 1561,
+        "$_OAI4_": 406,
+        "$_XOR_": 3851,
+        "$_XNOR_": 6238,
+        "$_MUX_": 82
+      },
+      "register_types": {
+        "$_DFFE_PN0P_": 8197,
+        "$_DFF_PN0_": 1
+      }
+    }
+  },
+  "gate_set": "ABC cmos"
+}

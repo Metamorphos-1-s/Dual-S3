@@ -1,0 +1,8 @@
+SIXWAY_EPOCH_PASS epoch=0 accepted=2304 frontend=2304 packets=72 tiles=23 lanes=5888 cycles=2415
+SIXWAY_EPOCH_PASS epoch=1 accepted=2304 frontend=2304 packets=72 tiles=23 lanes=5888 cycles=3069
+SIXWAY_CLEAR_PASS partial_bank_abort=1 nonfinal_cacc_abort=1
+SIXWAY_E2E_VARIANT_PASS architecture=DUAL-S3 epochs=2 groups=72 final_lane_checks=11776
+- tb/tb_sixway_dual_s3_e2e.sv:105: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.38
+- Verilator: $finish at 6us; walltime 0.136 s; speed 41.441 us/s
+- Verilator: cpu 0.136 s on 1 threads; alloced 66 MB

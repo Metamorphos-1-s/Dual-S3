@@ -1,0 +1,311 @@
+
+-- Running command `read_verilog -sv rtl/datapath/signed_magnitude_accum.sv; copy signed_magnitude_accum gold; copy signed_magnitude_accum candidate; chparam -set GACC_W 16 gold; chparam -set GACC_W 16 -set SPLIT_UPDATE 1 candidate; proc; miter -equiv -flatten gold candidate proof; hierarchy -top proof; async2sync; opt; sat -verify -tempinduct -seq 2 -prove trigger 0 -set-init-zero' --
+
+1. Executing Verilog-2005 frontend: rtl/datapath/signed_magnitude_accum.sv
+Parsing SystemVerilog input from `rtl/datapath/signed_magnitude_accum.sv' to AST representation.
+Generating RTLIL representation for module `\signed_magnitude_accum'.
+Successfully finished Verilog frontend.
+Parameter \GACC_W = 16
+
+2. Executing AST frontend in derive mode using pre-parsed AST for module `\gold'.
+Parameter \GACC_W = 16
+Generating RTLIL representation for module `$paramod\gold\GACC_W=s32'00000000000000000000000000010000'.
+Parameter \GACC_W = 16
+Parameter \SPLIT_UPDATE = 1
+
+3. Executing AST frontend in derive mode using pre-parsed AST for module `\candidate'.
+Parameter \GACC_W = 16
+Parameter \SPLIT_UPDATE = 1
+Generating RTLIL representation for module `$paramod$a4bddd0e4c3c8a62be6796e154f5f52e8d81b8ec\candidate'.
+
+4. Executing PROC pass (convert processes to netlists).
+
+4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\candidate.$proc$rtl/datapath/signed_magnitude_accum.sv:21$40'.
+Removing empty process `candidate.$proc$rtl/datapath/signed_magnitude_accum.sv:21$40'.
+Found and cleaned up 1 empty switch in `\gold.$proc$rtl/datapath/signed_magnitude_accum.sv:21$13'.
+Removing empty process `gold.$proc$rtl/datapath/signed_magnitude_accum.sv:21$13'.
+Found and cleaned up 1 empty switch in `\signed_magnitude_accum.$proc$rtl/datapath/signed_magnitude_accum.sv:21$7'.
+Removing empty process `signed_magnitude_accum.$proc$rtl/datapath/signed_magnitude_accum.sv:21$7'.
+Cleaned up 3 empty switches.
+
+4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 3 switch rules as full_case in process $proc$rtl/datapath/signed_magnitude_accum.sv:55$14 in module candidate.
+Marked 3 switch rules as full_case in process $proc$rtl/datapath/signed_magnitude_accum.sv:55$8 in module gold.
+Marked 3 switch rules as full_case in process $proc$rtl/datapath/signed_magnitude_accum.sv:55$2 in module signed_magnitude_accum.
+Removed a total of 0 dead cases.
+
+4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 3 redundant assignments.
+Promoted 0 assignments to connections.
+
+4.4. Executing PROC_INIT pass (extract init attributes).
+
+4.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\candidate.$proc$rtl/datapath/signed_magnitude_accum.sv:55$14'.
+Found async reset \rst_n in `\gold.$proc$rtl/datapath/signed_magnitude_accum.sv:55$8'.
+Found async reset \rst_n in `\signed_magnitude_accum.$proc$rtl/datapath/signed_magnitude_accum.sv:55$2'.
+
+4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~9 debug messages>
+
+4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\candidate.$proc$rtl/datapath/signed_magnitude_accum.sv:55$14'.
+     1/3: $0\group_valid_o[0:0]
+     2/3: $0\group_sum_o[15:0]
+     3/3: $0\acc_o[15:0]
+Creating decoders for process `\gold.$proc$rtl/datapath/signed_magnitude_accum.sv:55$8'.
+     1/3: $0\group_valid_o[0:0]
+     2/3: $0\group_sum_o[15:0]
+     3/3: $0\acc_o[15:0]
+Creating decoders for process `\signed_magnitude_accum.$proc$rtl/datapath/signed_magnitude_accum.sv:55$2'.
+     1/3: $0\group_valid_o[0:0]
+     2/3: $0\group_sum_o[15:0]
+     3/3: $0\acc_o[15:0]
+
+4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\candidate.\acc_o' using process `\candidate.$proc$rtl/datapath/signed_magnitude_accum.sv:55$14'.
+  created $adff cell `$procdff$117' with positive edge clock and positive level reset.
+Creating register for signal `\candidate.\group_valid_o' using process `\candidate.$proc$rtl/datapath/signed_magnitude_accum.sv:55$14'.
+  created $adff cell `$procdff$122' with positive edge clock and positive level reset.
+Creating register for signal `\candidate.\group_sum_o' using process `\candidate.$proc$rtl/datapath/signed_magnitude_accum.sv:55$14'.
+  created $adff cell `$procdff$127' with positive edge clock and positive level reset.
+Creating register for signal `\gold.\acc_o' using process `\gold.$proc$rtl/datapath/signed_magnitude_accum.sv:55$8'.
+  created $adff cell `$procdff$132' with positive edge clock and positive level reset.
+Creating register for signal `\gold.\group_valid_o' using process `\gold.$proc$rtl/datapath/signed_magnitude_accum.sv:55$8'.
+  created $adff cell `$procdff$137' with positive edge clock and positive level reset.
+Creating register for signal `\gold.\group_sum_o' using process `\gold.$proc$rtl/datapath/signed_magnitude_accum.sv:55$8'.
+  created $adff cell `$procdff$142' with positive edge clock and positive level reset.
+Creating register for signal `\signed_magnitude_accum.\acc_o' using process `\signed_magnitude_accum.$proc$rtl/datapath/signed_magnitude_accum.sv:55$2'.
+  created $adff cell `$procdff$147' with positive edge clock and positive level reset.
+Creating register for signal `\signed_magnitude_accum.\group_valid_o' using process `\signed_magnitude_accum.$proc$rtl/datapath/signed_magnitude_accum.sv:55$2'.
+  created $adff cell `$procdff$152' with positive edge clock and positive level reset.
+Creating register for signal `\signed_magnitude_accum.\group_sum_o' using process `\signed_magnitude_accum.$proc$rtl/datapath/signed_magnitude_accum.sv:55$2'.
+  created $adff cell `$procdff$157' with positive edge clock and positive level reset.
+
+4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `\candidate.$proc$rtl/datapath/signed_magnitude_accum.sv:55$14'.
+Removing empty process `candidate.$proc$rtl/datapath/signed_magnitude_accum.sv:55$14'.
+Found and cleaned up 3 empty switches in `\gold.$proc$rtl/datapath/signed_magnitude_accum.sv:55$8'.
+Removing empty process `gold.$proc$rtl/datapath/signed_magnitude_accum.sv:55$8'.
+Found and cleaned up 3 empty switches in `\signed_magnitude_accum.$proc$rtl/datapath/signed_magnitude_accum.sv:55$2'.
+Removing empty process `signed_magnitude_accum.$proc$rtl/datapath/signed_magnitude_accum.sv:55$2'.
+Cleaned up 9 empty switches.
+
+4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module candidate.
+<suppressed ~7 debug messages>
+Optimizing module gold.
+<suppressed ~6 debug messages>
+Optimizing module signed_magnitude_accum.
+<suppressed ~6 debug messages>
+
+5. Executing MITER pass (creating miter circuit).
+Creating miter cell "proof" with gold cell "gold" and gate cell "candidate".
+
+5.1. Executing FLATTEN pass (flatten design).
+<suppressed ~2 debug messages>
+
+5.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module proof.
+Removed 8 unused cells and 51 unused wires.
+
+6. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1. Analyzing design hierarchy..
+Top module:  \proof
+
+6.2. Analyzing design hierarchy..
+Top module:  \proof
+Removing unused module `\candidate'.
+Removing unused module `\gold'.
+Removing unused module `\signed_magnitude_accum'.
+Removed 3 unused modules.
+
+7. Executing ASYNC2SYNC pass.
+Replacing proof.$flatten\gate.$procdff$122 ($adff): ARST=\in_rst_n, D=$flatten\gate.$0\group_valid_o[0:0], Q=\gate.group_valid_o
+Replacing proof.$flatten\gate.$procdff$117 ($adff): ARST=\in_rst_n, D=$flatten\gate.$0\acc_o[15:0], Q=\gate.acc_o
+Replacing proof.$flatten\gate.$procdff$127 ($adff): ARST=\in_rst_n, D=$flatten\gate.$0\group_sum_o[15:0], Q=\gate.group_sum_o
+Replacing proof.$flatten\gold.$procdff$132 ($adff): ARST=\in_rst_n, D=$flatten\gold.$0\acc_o[15:0], Q=\gold.acc_o
+Replacing proof.$flatten\gold.$procdff$142 ($adff): ARST=\in_rst_n, D=$flatten\gold.$0\group_sum_o[15:0], Q=\gold.group_sum_o
+Replacing proof.$flatten\gold.$procdff$137 ($adff): ARST=\in_rst_n, D=$flatten\gold.$0\group_valid_o[0:0], Q=\gold.group_valid_o
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module proof.
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\proof'.
+Computing hashes of 63 cells of `\proof'.
+Finding duplicate cells in `\proof'.
+Removed a total of 0 cells.
+
+8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~38 debug messages>
+
+8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \proof.
+Performed a total of 0 changes.
+
+8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\proof'.
+Computing hashes of 63 cells of `\proof'.
+Finding duplicate cells in `\proof'.
+Computing hashes of 62 cells of `\proof'.
+Finding duplicate cells in `\proof'.
+Computing hashes of 61 cells of `\proof'.
+Finding duplicate cells in `\proof'.
+Computing hashes of 60 cells of `\proof'.
+Finding duplicate cells in `\proof'.
+Computing hashes of 59 cells of `\proof'.
+Finding duplicate cells in `\proof'.
+Computing hashes of 58 cells of `\proof'.
+Finding duplicate cells in `\proof'.
+<suppressed ~15 debug messages>
+Removed a total of 5 cells.
+
+8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $flatten\gate.$procdff$117 ($sdff) from module proof (D = $flatten\gate.$procmux$60_Y, Q = $auto$async2sync.cc:253:execute$171, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\gold.$procdff$132 ($sdff) from module proof (D = $flatten\gold.$procmux$84_Y, Q = $auto$async2sync.cc:253:execute$175, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\gate.$procdff$122 ($sdff) from module proof (D = $flatten\gate.$procmux$42_Y, Q = $auto$async2sync.cc:253:execute$169, rval = 1'0).
+
+8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \proof..
+Removed 4 unused cells and 8 unused wires.
+<suppressed ~5 debug messages>
+
+8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module proof.
+<suppressed ~1 debug messages>
+
+8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $auto$async2sync.cc:262:execute$170.
+    dead port 2/2 on $mux $auto$async2sync.cc:262:execute$170.
+Removed 2 multiplexer ports.
+<suppressed ~26 debug messages>
+
+8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \proof.
+    New input vector for $reduce_and cell $auto$miter.cc:263:create_miter_equiv$164: { $auto$miter.cc:241:create_miter_equiv$159 $auto$miter.cc:241:create_miter_equiv$163 }
+  Optimizing cells in module \proof.
+Performed a total of 1 changes.
+
+8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\proof'.
+Computing hashes of 59 cells of `\proof'.
+Finding duplicate cells in `\proof'.
+Computing hashes of 57 cells of `\proof'.
+Finding duplicate cells in `\proof'.
+Computing hashes of 56 cells of `\proof'.
+Finding duplicate cells in `\proof'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \proof..
+Removed 4 unused cells and 12 unused wires.
+<suppressed ~9 debug messages>
+
+8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module proof.
+
+8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \proof..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~24 debug messages>
+
+8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \proof.
+Performed a total of 0 changes.
+
+8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\proof'.
+Computing hashes of 52 cells of `\proof'.
+Finding duplicate cells in `\proof'.
+Removed a total of 0 cells.
+
+8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \proof..
+
+8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module proof.
+
+8.23. Finished fast OPT passes. (There is nothing left to do.)
+
+9. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 52 cells to SAT database.
+Final init constraint equation: { $auto$async2sync.cc:253:execute$171 $auto$async2sync.cc:253:execute$175 $auto$async2sync.cc:253:execute$177 $auto$async2sync.cc:253:execute$173 } = 64'0000000000000000000000000000000000000000000000000000000000000000
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 52 cells to SAT database.
+
+Setting up time step 1:
+Final constraint equation: { } = { }
+Imported 52 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+** Trying induction with length 1 **
+
+Setting up time step 3:
+Final constraint equation: { } = { }
+Imported 52 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+[base case 1] Solving problem with 8356 variables and 22664 clauses..
+Base case for induction length 1 proven.
+
+Setting up time step 2:
+Final constraint equation: { } = { }
+Imported 52 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+
+[induction step 1] Solving problem with 5381 variables and 14476 clauses..
+Induction step proven: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: 1fc0143db4, time: 0.25s, user: 0.26s, system: 0.00s
+Yosys 0.70 (git sha1 28ba3cb92, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 89% 1x sat (0 sec), 1% 6x opt_expr (0 sec), ...

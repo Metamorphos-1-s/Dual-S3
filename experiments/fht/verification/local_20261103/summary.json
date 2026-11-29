@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "scope": "DUAL only",
+  "not_run": [
+    "DC",
+    "PrimeTime",
+    "foundry SRAM characterization",
+    "physical implementation",
+    "full server E2E",
+    "model accuracy evaluation"
+  ],
+  "frozen_reference_hashes": "PASS",
+  "bank_schedule": "PASS N=1..4096, all powers of two; all batches checked",
+  "paired_weight_identity": {
+    "status": "PASS",
+    "max_abs_error": 2.842170943040401e-14,
+    "note": "unquantized float reference, not trained-model accuracy"
+  },
+  "engine": {
+    "status": "PASS",
+    "frames": 65,
+    "elements": 40955,
+    "checks": [
+      "exact sums",
+      "bypass",
+      "natural order",
+      "tail keep",
+      "input bubbles",
+      "output backpressure",
+      "latched config",
+      "invalid config",
+      "clear/recovery"
+    ]
+  },
+  "codec": {
+    "status": "PASS",
+    "fp16_decode_patterns": 65536,
+    "encode_vectors": 19123,
+    "odd_log2_normalization": "Q48 reciprocal sqrt(2); golden uses same documented coefficient"
+  },
+  "macro_adapter": {
+    "status": "PASS",
+    "widths": [
+      16,
+      53
+    ],
+    "depth": 512,
+    "reads_per_width": 2048,
+    "limit": "functional stubs only; no foundry timing/power verification"
+  },
+  "integration": {
+    "status": "PASS",
+    "frames": 8,
+    "k_beats": 4512,
+    "pe_group_results": 36096,
+    "sizes": [
+      32,
+      64,
+      128,
+      4096
+    ],
+    "checks": [
+      "signed full FHT",
+      "paired offline weight generation",
+      "frozen K32 quantizer codes/modes/scales",
+      "atomic weight join",
+      "group flags",
+      "all 256 original V3 PE group sums",
+      "source/output stalls",
+      "bypass",
+      "frame drain/restart",
+      "special input and FP16 overflow status"
+    ],
+    "limit": "Test harness connects original PEs without systolic skew. Full server array top and CAcc not tested here."
+  },
+  "elapsed_seconds": 148.23,
+  "source_sha256": {
+    "rtl/dual_fht16_activation_bridge.sv": "149e50bf87a080e74f48b22e51b7b668c87b54ff18600af9d387f455f045a7d0",
+    "rtl/dual_fht8_pipe.sv": "8169679d91f3e232a89ca2e6c4c2c0e215f10c3b2cdc2821c364e6071e70d69b",
+    "rtl/dual_fht_bank_1rw.sv": "3038dc9abd466fe977510493ba11754362af9175492f48c52914414ed3ff5617",
+    "rtl/dual_fht_engine.sv": "8a3486877bc00f3e0579f9e89b707ae1ccffba2d83dfe08a342868642c4a4e05",
+    "rtl/dual_fht_fp16_codec.sv": "54530008f10ee77fc4bab850cbcac0318093b725a7bbba241f2774ceabd276a2",
+    "rtl/dual_rotating_frontend_sram.sv": "b592db822aa2e14a19ada7116198fa08a5b8e86aad97d704093f6650b2c4a165",
+    "model/dual_rotation_model.py": "5f3033e247d7c9f2bbc1b86da94b3c5df4ce84cd2707571e07139cd1faa40d4e",
+    "tb/dual_fht_macro_models.sv": "9db89ba3285194cb9bb1537ee88833908f325b58627f54ff868f8dadbf327cd9",
+    "tb/tb_dual_codec.sv": "56deba76a4a3e4fac52451a9437fb7402c53ecbe438e095141a705fe971da86c",
+    "tb/tb_dual_fht_bank.sv": "e149474908c3625931624328e79557be7a694a7458b8d2d77fb850d37bca151e",
+    "tb/tb_dual_fht_engine.sv": "94d45cb665b8324fb6fe91e3f484c2a14d04cd0cf14c6ac68b6440fb7c7e67be",
+    "tb/tb_dual_rotating_frontend.sv": "2bd4a3621e25cb1f9e7795438154e0bd098cc7bd108fa6438472825c81576bcd"
+  }
+}

@@ -1,0 +1,1 @@
+localparam logic EXPECT_PRECISION=1, EXPECT_SAT=1;
