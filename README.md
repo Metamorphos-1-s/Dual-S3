@@ -8,6 +8,7 @@ DUAL S³ 是一套 16×16 移位加法脉动阵列 RTL。当前单阵列以 FP16
 | 单阵列 narrow/CAcc28 对照 | [RTL 顶层](rtl/sixway_dual3/sixway_dual_s3_e2e_top.sv)、[同约束 A/B](docs/measurements/single-tile-ab.md) |
 | 共享激活多阵列 | [2×](experiments/shared-act-2x/README.md)、[8×](experiments/shared-act-8x/README.md) |
 | 其他独立实验 | [GAcc K32](experiments/gacc-k32/README.md)、[FHT 旋转](experiments/fht/README.md)、[FP16 SIMD](experiments/simd-fp16/README.md) |
+| 1.0 V SVT 离散时钟门控 | [面积、功耗与关键路径](docs/measurements/svt-clock-gating.md)、[复现流程](experiments/svt-clock-gating/README.md) |
 | 架构图 | [FP16 scale/CAcc24](docs/figures/fp16-scale-cacc24.svg)、[历史数据通路](docs/figures/DUAL_S3_Microarchitecture.svg) |
 
 本仓库把当前单阵列与各历史实验的冻结 RTL 一起保存。2×/8× 使用各自版本的 scale 和后端。FHT 与 SIMD 作为独立实验提供，当前单阵列顶层的编译入口见 `rtl.f`。

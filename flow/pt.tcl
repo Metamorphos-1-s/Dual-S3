@@ -19,7 +19,10 @@ redirect [file join $REPORT_DIR pt_units.rpt] {report_units}
 redirect [file join $REPORT_DIR pt_clock.rpt] {report_clock}
 redirect [file join $REPORT_DIR pt_check_timing.rpt] {check_timing -verbose}
 redirect [file join $REPORT_DIR pt_analysis_coverage.rpt] {report_analysis_coverage}
-redirect [file join $REPORT_DIR pt_setup.rpt] {report_timing -delay_type max -max_paths 50 -nworst 2}
+# A multi-path PrimeTime report can default to showing negative slack only.
+redirect [file join $REPORT_DIR pt_setup.rpt] {
+ report_timing -delay_type max -max_paths 50 -nworst 2 -slack_lesser_than 1.0 -path_type full_clock_expanded
+}
 redirect [file join $REPORT_DIR pt_hold_pre_cts.rpt] {report_timing -delay_type min -max_paths 50 -nworst 2}
 redirect [file join $REPORT_DIR pt_constraints.rpt] {report_constraint -all_violators}
 set paths [get_timing_paths -delay_type max -max_paths 1]
