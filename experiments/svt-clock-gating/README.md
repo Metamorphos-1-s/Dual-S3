@@ -53,7 +53,7 @@ bash experiments/svt-clock-gating/check_frontend.sh
 bash run_sim.sh verilator
 ```
 
-已通过 Verilator 的 8×8 和 16×16 逐拍对拍，以及 K=4608/K=96 端到端测试。K=256/K=96 的两版功耗工作负载都保持 481 ns 窗口，SRAM 半周期采样序列逐字节相同。
+已通过 Verilator 的 8×8 和 16×16 逐拍对拍，以及 K=4608/K=96 端到端测试。K=256/K=96 的两版功耗工作负载都保持 481 ns 窗口，SRAM 半周期采样序列逐字节相同。对同一窗口内两槽载荷寄存器的 RTL 波形逐位计数，翻转次数从 33,076 降至 16,672（−49.59%）。该值仅覆盖两槽载荷的 Q 端翻转，门级功耗由 PrimeTime 复跑测定。
 
 ### 同库和同约束复跑
 
