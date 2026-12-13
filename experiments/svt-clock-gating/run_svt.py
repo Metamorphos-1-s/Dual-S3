@@ -23,6 +23,15 @@ FILE = re.compile(r'(?P<prefix>.+?)tt(?P<voltage>0p\d+|1p0|1)v25c(?:_(?P<view>nl
 E2E_PASS = 'E2E_PASS K256+K96 accepted=352 groups=11 outputs=512 first_input_cycles=256'
 POWER_COMPLETE = 'VT_POWER_COMPLETE'
 CG_MIN_BITS = 8
+SELECTIVE_CG = r'''
+set max_stats [get_cells -hierarchical -quiet -filter {full_name =~ u_frontend/stat_max_bits_reg*}]
+set protected_count [sizeof_collection $max_stats]
+if {$protected_count == 0} {error "Cannot find the frontend running-maximum registers"}
+if {[set_clock_gating_objects -exclude [get_object_name $max_stats]] ne "1"} {
+  error "Could not exclude the running-maximum registers from clock gating"
+}
+puts "SVT_CG_MAX_STATS_EXCLUDED $protected_count"
+'''
 CG_COMPILE = r'''
 set cg_style_status 0
 redirect -tee -variable cg_style_output {
@@ -116,14 +125,17 @@ def rtl_activity(rtl, irun, scratch, output):
     return meta, env
 
 
-def synthesize(rtl, dc, pt, out, env, gated):
+def synthesize(rtl, dc, pt, out, env, gated, selective):
     directory = out / 'mapping'
     directory.mkdir()
     tcl_text = (rtl / 'flow/dc.tcl').read_text()
     if gated:
         command = '\ncompile_ultra -no_autoungroup\n'
         require(tcl_text.count(command) == 1, 'Cannot locate expected compile_ultra command')
-        tcl_text = tcl_text.replace(command, CG_COMPILE)
+        compile_text = SELECTIVE_CG + CG_COMPILE if selective else CG_COMPILE
+        if selective:
+            compile_text += 'redirect [file join $REPORT_DIR dc_clock_ungated.rpt] {report_clock_gating -ungated}\n'
+        tcl_text = tcl_text.replace(command, compile_text)
         # Start recording guidance before elaboration as well as clock insertion.
         tcl_text = tcl_text.replace('set TOP $::env(TOP)\n',
             'set TOP $::env(TOP)\nset_svf [file join $REPORT_DIR clock_gated.svf]\n', 1)
@@ -136,9 +148,14 @@ def synthesize(rtl, dc, pt, out, env, gated):
         require(f'SVT_CG_STYLE discrete_latch min_bits={CG_MIN_BITS}' in log.splitlines(),
                 'Missing accepted discrete clock-gating configuration')
         gating = read_clock_gating(directory / 'dc_clock_gating.rpt')
+        if selective:
+            excluded = re.search(r'^SVT_CG_MAX_STATS_EXCLUDED ([1-9]\d*)\s*$', log, re.M)
+            require(excluded, 'The running-maximum exclusion was not applied')
+            gating['clock_gating_excluded_max_stat_objects'] = int(excluded[1])
         print(f'SVT_CG_INSERTED elements={gating["clock_gating_elements"]} '
               f'gated_registers={gating["clock_gated_registers"]}', flush=True)
-    run_checked([pt, '-f', str(rtl / 'flow/pt.tcl')], directory, directory / 'pt.log',
+    pt_script = HERE.parents[1] / 'flow/pt.tcl'
+    run_checked([pt, '-f', str(pt_script)], directory, directory / 'pt.log',
                 'SIXWAY E2E NOMINAL STA: GENERATED', run_env)
     timing = json.loads((directory / 'pt_metrics.json').read_text())
     report = (directory / 'dc_area.rpt').read_text()
@@ -226,6 +243,9 @@ def report_text(records):
         if case['clock_gated']:
             lines.append(f'- Discrete latch gating, {case["clock_gating_elements"]} elements and '
                          f'{case["clock_gated_registers"]} gated registers.')
+            if 'clock_gating_excluded_max_stat_objects' in case:
+                lines.append(f'- Running-maximum objects excluded from clock gating: '
+                             f'{case["clock_gating_excluded_max_stat_objects"]}.')
             lines.append('- Clock-gated experimental netlist. Inspect mapping and confirm equivalence before adoption.')
     if len(records) == 2:
         base, candidate = records
@@ -252,6 +272,10 @@ def main():
     cli.add_argument('--sram-db', type=Path, help='Explicit low-voltage SRAM DB')
     cli.add_argument('--search-root', action='append', type=Path, help='Additional corner file search root')
     cli.add_argument('--baseline', type=Path, help='Previously generated nominal svt_result.json to include')
+    cli.add_argument('--exclude-max-stat-gating', action='store_true',
+                     help='Keep the running-maximum register bank on the parent clock')
+    cli.add_argument('--rtl-root', type=Path, help='Use this checkout for a clock-gated RTL candidate')
+    cli.add_argument('--case-label', help='Distinct label for offline comparisons of several candidates')
     cli.add_argument('--irun', default='irun')
     cli.add_argument('--cores', type=int, choices=range(1, 17), default=4, metavar='1..16')
     args = cli.parse_args()
@@ -259,8 +283,10 @@ def main():
         cli.error('Use --std-db and --sram-db with --voltage')
     if args.baseline and not (args.gate_clock or args.voltage):
         cli.error('Use --baseline with --gate-clock or --voltage')
+    if (args.exclude_max_stat_gating or args.rtl_root) and not args.gate_clock:
+        cli.error('--exclude-max-stat-gating and --rtl-root require --gate-clock')
     report = args.run_dir.resolve()
-    rtl = report.parent.parent
+    rtl = args.rtl_root.resolve() if args.rtl_root else report.parent.parent
     manifest = json.loads((report / 'comparison.json').read_text())
     require(not manifest['failures'], 'Prior VT comparison did not complete')
     original = manifest['results']['svt']
@@ -298,7 +324,8 @@ def main():
         require(irun and pt and (dc or not (args.voltage or args.gate_clock)),
                 'Check the configured irun, DC and PrimeTime executables')
         irun = str(Path(irun).absolute())
-    label = f'{voltage:.1f} V' + (' + discrete CG' if args.gate_clock else '')
+    gating_label = ' + selective CG' if args.exclude_max_stat_gating else ' + discrete CG'
+    label = args.case_label or (f'{voltage:.1f} V' + (gating_label if args.gate_clock else ''))
     output = Path(tempfile.mkdtemp(prefix='svt_low_power_', dir=report))
     print(f'SVT_REPORTS {output}\nSVT_CORNER {label} std={std} sram={sram}', flush=True)
     with tempfile.TemporaryDirectory(prefix='dual_s3_svt_') as scratch:
@@ -312,13 +339,16 @@ def main():
             env = dict(os.environ, TARGET_LIB=str(std), SRAM_DB64=str(sram), VT_SDC=str(sdc),
                        TMPDIR=scratch, TMP=scratch, TEMP=scratch, DC_MAX_CORES=str(args.cores))
             if dc:
-                directory, timing = synthesize(rtl, dc, pt, output, env, args.gate_clock)
+                directory, timing = synthesize(rtl, dc, pt, output, env, args.gate_clock,
+                                               args.exclude_max_stat_gating)
             print(f'SETUP_SLACK {timing["setup_slack_ns"]:+.6f} ns @ 1.0 ns', flush=True)
             meta, activity_env = rtl_activity(rtl, irun, Path(scratch), output)
             if args.gate_clock:
                 for key in ('clock_gating_style', 'clock_gating_minimum_bitwidth',
                             'clock_gating_elements', 'clock_gated_registers'):
                     meta[key] = timing[key]
+                if args.exclude_max_stat_gating:
+                    meta['clock_gating_excluded_max_stat_objects'] = timing['clock_gating_excluded_max_stat_objects']
         meta.update(label=label, voltage=float(voltage), clock_gated=args.gate_clock,
                     std_db=str(std), sram_db=str(sram), std_sha256=digest(std), sram_sha256=digest(sram),
                     sdc_sha256=manifest['sdc_sha256'])

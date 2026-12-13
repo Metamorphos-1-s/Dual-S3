@@ -36,7 +36,8 @@ module fp16_scaled_dual_frontend_sram #(
   localparam int INDEX_W = (GROUP_SIZE <= 1) ? 1 : $clog2(GROUP_SIZE);
   localparam logic [INDEX_W-1:0] LAST_BEAT = INDEX_W'(GROUP_SIZE-1);
   localparam int BANK_W  = (BANKS <= 1) ? 1 : $clog2(BANKS);
-  localparam int SUM_W   = 40 + ((GROUP_SIZE <= 1) ? 1 : $clog2(GROUP_SIZE)) + 1;
+  // Every clamped Q24 magnitude is less than 2^40.
+  localparam int SUM_W   = 40 + $clog2(GROUP_SIZE);
   localparam int ACT_BITS = ROWS * 16;
   localparam int PAYLOAD_BITS = ROWS * 16 + COLS * 4;
 
@@ -82,14 +83,11 @@ module fp16_scaled_dual_frontend_sram #(
   logic [1:0]            skid_count;
   logic                  skid_push;
   logic                  skid_pop;
-  logic [ACT_BITS-1:0]   skid_act_fp16;
-  logic [COLS*4-1:0]     skid_weight_code;
-  logic [COLS*SCALE_W-1:0] skid_weight_scale_exp;
-  logic                  skid_final_kgroup;
-  logic [ACT_BITS-1:0]   skid1_act_fp16;
-  logic [COLS*4-1:0]     skid1_weight_code;
-  logic [COLS*SCALE_W-1:0] skid1_weight_scale_exp;
-  logic                  skid1_final_kgroup;
+  localparam int SKID_W = PAYLOAD_BITS + COLS*SCALE_W + 1;
+  logic                  skid_head;
+  logic                  skid_write_index;
+  logic [SKID_W-1:0]     skid_data [0:1];
+  logic [SKID_W-1:0]     input_payload;
   logic [ACT_BITS-1:0]   payload_act_fp16;
   logic [COLS*4-1:0]     payload_weight_code;
   logic [COLS*SCALE_W-1:0] payload_weight_scale_exp;
@@ -164,83 +162,42 @@ module fp16_scaled_dual_frontend_sram #(
     payload_write = payload_valid && payload_ready;
     skid_pop = (skid_count != 2'd0) && payload_ready;
     skid_push = input_accept && !((skid_count == 2'd0) && payload_ready);
-    payload_act_fp16 = (skid_count != 2'd0) ? skid_act_fp16 : act_fp16_i;
-    payload_weight_code = (skid_count != 2'd0)
-      ? skid_weight_code : weight_code_i;
-    payload_weight_scale_exp = (skid_count != 2'd0)
-      ? skid_weight_scale_exp : weight_scale_exp_i;
-    payload_final_kgroup = (skid_count != 2'd0)
-      ? skid_final_kgroup : final_kgroup_i;
     write_bank  = fill_bank;
     write_index = fill_active ? fill_count : '0;
   end
 
+  assign input_payload = {act_fp16_i, weight_code_i, weight_scale_exp_i, final_kgroup_i};
+  assign {payload_act_fp16, payload_weight_code, payload_weight_scale_exp, payload_final_kgroup} =
+    (skid_count != 2'd0) ? skid_data[skid_head] : input_payload;
+
+  // The next free slot is the head XOR the occupancy parity. At capacity
+  // a simultaneous pop makes the old head available for the incoming beat.
+  assign skid_write_index = skid_head ^ skid_count[0];
   always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
-      skid_count            <= '0;
-      skid_act_fp16         <= '0;
-      skid_weight_code      <= '0;
-      skid_weight_scale_exp <= '0;
-      skid_final_kgroup     <= 1'b0;
-      skid1_act_fp16         <= '0;
-      skid1_weight_code      <= '0;
-      skid1_weight_scale_exp <= '0;
-      skid1_final_kgroup     <= 1'b0;
+      skid_count <= '0;
+      skid_head <= 1'b0;
     end else if (clear_i) begin
-      skid_count            <= '0;
-      skid_act_fp16         <= '0;
-      skid_weight_code      <= '0;
-      skid_weight_scale_exp <= '0;
-      skid_final_kgroup     <= 1'b0;
-      skid1_act_fp16         <= '0;
-      skid1_weight_code      <= '0;
-      skid1_weight_scale_exp <= '0;
-      skid1_final_kgroup     <= 1'b0;
+      skid_count <= '0;
+      skid_head <= 1'b0;
     end else begin
+      if (skid_pop)
+        skid_head <= ~skid_head;
       case ({skid_pop, skid_push})
-        2'b01: begin
-          skid_count <= skid_count + 1'b1;
-          if (skid_count == 2'd0) begin
-            skid_act_fp16         <= act_fp16_i;
-            skid_weight_code      <= weight_code_i;
-            skid_weight_scale_exp <= weight_scale_exp_i;
-            skid_final_kgroup     <= final_kgroup_i;
-          end else begin
-            skid1_act_fp16         <= act_fp16_i;
-            skid1_weight_code      <= weight_code_i;
-            skid1_weight_scale_exp <= weight_scale_exp_i;
-            skid1_final_kgroup     <= final_kgroup_i;
-          end
-        end
-        2'b10: begin
-          skid_count <= skid_count - 1'b1;
-          if (skid_count == 2'd2) begin
-            skid_act_fp16         <= skid1_act_fp16;
-            skid_weight_code      <= skid1_weight_code;
-            skid_weight_scale_exp <= skid1_weight_scale_exp;
-            skid_final_kgroup     <= skid1_final_kgroup;
-          end
-        end
-        2'b11: begin
-          if (skid_count == 2'd1) begin
-            skid_act_fp16         <= act_fp16_i;
-            skid_weight_code      <= weight_code_i;
-            skid_weight_scale_exp <= weight_scale_exp_i;
-            skid_final_kgroup     <= final_kgroup_i;
-          end else begin
-            skid_act_fp16         <= skid1_act_fp16;
-            skid_weight_code      <= skid1_weight_code;
-            skid_weight_scale_exp <= skid1_weight_scale_exp;
-            skid_final_kgroup     <= skid1_final_kgroup;
-            skid1_act_fp16         <= act_fp16_i;
-            skid1_weight_code      <= weight_code_i;
-            skid1_weight_scale_exp <= weight_scale_exp_i;
-            skid1_final_kgroup     <= final_kgroup_i;
-          end
-        end
+        2'b01: skid_count <= skid_count + 1'b1;
+        2'b10: skid_count <= skid_count - 1'b1;
         default: begin
         end
       endcase
+    end
+  end
+
+  // Only the occupancy needs reset. A slot is read only after a write,
+  // and a pop moves the head pointer without copying a full payload.
+  for (genvar slot = 0; slot < 2; slot = slot + 1) begin : gen_skid_slots
+    always_ff @(posedge clk) begin
+      if (skid_push && (skid_write_index == (slot != 0)))
+        skid_data[slot] <= input_payload;
     end
   end
 
@@ -318,6 +275,8 @@ module fp16_scaled_dual_frontend_sram #(
       logic [39:0] max_fixed;
       logic [SUM_W+2:0] threshold_sum;
       logic [SUM_W+2:0] sum_extended;
+      logic [SUM_W+2:0] threshold_term0, threshold_term1, threshold_term2;
+      logic [SUM_W+2:0] term01_xor, threshold_carry;
 
       fp16_abs_to_fixed u_max_to_fixed (
         .fp16_i          ({1'b0, finalize_max_bits[row]}),
@@ -327,9 +286,14 @@ module fp16_scaled_dual_frontend_sram #(
       );
 
       assign sum_extended = {3'b0, finalize_sum_abs[row]};
-      assign threshold_sum = (finalize_threshold[0] ? sum_extended : '0)
-                           + (finalize_threshold[1] ? (sum_extended << 1) : '0)
-                           + (finalize_threshold[2] ? (sum_extended << 2) : '0);
+      assign threshold_term0 = finalize_threshold[0] ? sum_extended : '0;
+      assign threshold_term1 = finalize_threshold[1] ? (sum_extended << 1) : '0;
+      assign threshold_term2 = finalize_threshold[2] ? (sum_extended << 2) : '0;
+      // Carry-save compression leaves a single carry-propagate addition.
+      assign term01_xor = threshold_term0 ^ threshold_term1;
+      assign threshold_carry = ((threshold_term0 & threshold_term1)
+                              | (term01_xor & threshold_term2)) << 1;
+      assign threshold_sum = (term01_xor ^ threshold_term2) + threshold_carry;
       assign selected_mode[row] = ({{(SUM_W-42){1'b0}}, max_fixed, 5'b0} > threshold_sum);
 
       fp16_k32_scale u_scale (
